@@ -28,7 +28,7 @@ Open daarna `http://127.0.0.1:4173` op dezelfde computer. Vanaf een telefoon op 
 
 1. Flash eerst LilyGO `GlassHelloWorld` op een T-Glass V2.
 2. Kopieer `firmware/t-glass-hud/wifi_config.h.example` naar `wifi_config.h`.
-3. Flash `firmware/t-glass-hud`.
+3. Flash `firmware/t-glass-hud`. Laat `firmware/hud_protocol.h` naast die map staan; beide sketches lezen de tekst daaruit.
 4. Vul het getoonde IP-adres in op de companionpagina.
 
 `firmware/bench-hud` spreekt hetzelfde protocol en print de regels naar Serial. Handig op een losse ESP32-S3, nog zonder prisma. Kopieer daarvoor `firmware/bench-hud/wifi_config.h.example` naar `wifi_config.h`.

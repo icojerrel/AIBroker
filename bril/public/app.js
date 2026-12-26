@@ -25,13 +25,19 @@
   let translator = null;
   let translatorKey = "";
   let presentSeq = 0;
+  let lastCaption = "Druk op start. De tekst komt hier, rechtsboven in beeld.";
+
+  function viewChars() {
+    return window.innerWidth <= 360 ? 12 : hud.VIEW_CHARS;
+  }
 
   function setMode(label) {
     modeEl.textContent = label;
   }
 
   function renderCaption(text) {
-    const lines = hud.visibleLines(text, hud.VIEW_CHARS, hud.VIEW_LINES);
+    lastCaption = text;
+    const lines = hud.visibleLines(text, viewChars(), hud.VIEW_LINES);
     captionEl.textContent = lines.length ? lines.join("\n") : " ";
     return lines;
   }
@@ -148,6 +154,7 @@
     };
     session.onerror = function (event) {
       if (recognition !== session) return;
+      if (event.error === "no-speech" || event.error === "aborted") return;
       listenActive = false;
       recognition = null;
       liveStatus.textContent = "Luisteren stopte: " + event.error + ".";
@@ -218,7 +225,11 @@
     if (listenActive) startListen();
   });
 
+  window.addEventListener("resize", function () {
+    renderCaption(lastCaption);
+  });
+
   tickClock();
   setInterval(tickClock, 10000);
-  renderCaption("Druk op start. De tekst komt hier, rechtsboven in beeld.");
+  renderCaption(lastCaption);
 })();

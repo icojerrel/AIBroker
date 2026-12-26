@@ -21,11 +21,18 @@ const server = http.createServer((req, res) => {
   }
 
   if (req.method === "POST" && req.url === "/hud") {
-    let body = "";
+    const chunks = [];
+    let bytes = 0;
     let tooLarge = false;
     req.on("data", (chunk) => {
-      body += chunk;
-      if (body.length > MAX_BODY) tooLarge = true;
+      if (tooLarge) return;
+      bytes += chunk.length;
+      if (bytes > MAX_BODY) {
+        tooLarge = true;
+        chunks.length = 0;
+        return;
+      }
+      chunks.push(chunk);
     });
     req.on("end", () => {
       if (tooLarge) {
@@ -33,6 +40,7 @@ const server = http.createServer((req, res) => {
         res.end(JSON.stringify({ ok: false }));
         return;
       }
+      const body = Buffer.concat(chunks).toString("utf8");
       let text = "";
       try {
         const parsed = JSON.parse(body);

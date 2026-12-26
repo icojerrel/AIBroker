@@ -103,8 +103,8 @@ h2 { font-size: 20px; margin-bottom: 10px; }
   position: absolute;
   top: 16px;
   right: 16px;
-  width: 148px;
-  height: 148px;
+  width: min(148px, calc(100% - 32px));
+  height: min(148px, calc(100% - 32px));
   background: #000;
   color: var(--ink);
   padding: 8px;
@@ -181,7 +181,13 @@ code {
   .top { align-items: start; flex-direction: column; }
   .glasses { grid-template-columns: 1fr 16px 1fr; min-height: 250px; }
   .lens { height: 210px; }
-  .prism { width: 108px; height: 108px; right: 16px; top: 42px; padding: 6px; }
+  .prism { width: min(108px, calc(100% - 28px)); height: min(108px, calc(100% - 28px)); right: 12px; top: 42px; padding: 6px; }
   .caption { font-size: 8px; }
   h1 { font-size: 32px; }
+}
+
+@media (max-width: 360px) {
+  .top, main { width: calc(100% - 16px); }
+  .stage, .panel { padding: 12px; }
+  .caption { font-size: 7px; }
 }
