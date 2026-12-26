@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bril — ondertitel op het glas</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="kicker">Eerste bouw</p>
+        <h1>Bril</h1>
+      </div>
+      <nav class="tabs" aria-label="Onderdelen">
+        <button type="button" class="tab is-active" data-view="hud">Glas</button>
+        <button type="button" class="tab" data-view="build">Bouw</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="view-hud" class="view">
+        <div class="stage">
+          <div class="glasses">
+            <div class="lens"></div>
+            <div class="bridge"></div>
+            <div class="lens lens-right">
+              <div class="prism" id="prism">
+                <div class="prism-status">
+                  <span id="clock">--:--</span>
+                  <span id="mode-label">wacht</span>
+                </div>
+                <p class="caption" id="caption" aria-live="polite">Druk op start. De tekst komt hier, rechtsboven in beeld.</p>
+              </div>
+            </div>
+          </div>
+          <p class="stage-note">Zwart is doorzichtig op het prisma. Alleen de lichte letters blijven zichtbaar.</p>
+        </div>
+
+        <div class="panel">
+          <div class="row">
+            <label>
+              Taal
+              <select id="lang">
+                <option value="nl-NL">Nederlands</option>
+                <option value="en-US">English</option>
+              </select>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="translate" />
+              Vertaal naar de andere taal
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="listen" class="primary">Luisteren</button>
+            <button type="button" id="demo">Voorbeeldgesprek</button>
+            <button type="button" id="stop">Stop</button>
+          </div>
+
+          <form id="manual" class="manual">
+            <label for="line">Zelf een regel sturen</label>
+            <div class="row">
+              <input id="line" name="line" maxlength="120" placeholder="Bijvoorbeeld: de trein vertrekt over vier minuten" />
+              <button type="submit">Toon</button>
+            </div>
+          </form>
+
+          <p class="hint" id="speech-note">
+            Spraakherkenning blijft in de browser. In Chrome gaat de audio daarvoor naar de spraakdienst van de browser.
+          </p>
+          <p class="status" id="live-status" role="status">Nog niet aan het luisteren.</p>
+        </div>
+
+        <div class="panel">
+          <h2>Koppel de bril</h2>
+          <p class="hint">Na het flashen toont de firmware een IP-adres. De telefoon en de bril moeten op hetzelfde netwerk zitten.</p>
+          <form id="link" class="manual">
+            <label for="host">Adres van de bril</label>
+            <div class="row">
+              <input id="host" name="host" inputmode="decimal" placeholder="192.168.1.42" />
+              <button type="submit">Verbind</button>
+            </div>
+          </form>
+          <p class="status" id="link-status">Nog niet gekoppeld. De tekst blijft op dit scherm.</p>
+        </div>
+      </section>
+
+      <section id="view-build" class="view" hidden>
+        <article class="panel prose">
+          <h2>Wat we bouwen</h2>
+          <p>
+            Eén functie: live ondertiteling rechtsboven in beeld. De telefoon luistert en stuurt korte regels naar de bril.
+            De bril zelf tekent alleen tekst. Zware taalmodellen blijven op de telefoon of in de cloud.
+          </p>
+          <p>
+            De Alibaba-gids noemt een clip-on met ESP32-S3 en een transparante OLED van 0,96 inch. Die chip klopt als startpunt.
+            Het scherm niet. Een OLED vlak voor het oog is onscherp, omdat het oog daar niet op kan scherpstellen.
+            Een werkend beeld vraagt een lens die het beeld verder weg legt, plus een prisma of combiner.
+          </p>
+        </article>
+
+        <article class="panel">
+          <h2>Onderdelen voor deze bouw</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Onderdeel</th>
+                <th>Waarom</th>
+                <th>Prijs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>LILYGO T-Glass V2</td>
+                <td>ESP32-S3, prisma, 126×126 zichtbaar beeld, microfoon, aanraakknop</td>
+                <td>ongeveer $55</td>
+              </tr>
+              <tr>
+                <td>USB-C kabel</td>
+                <td>Flashen en laden</td>
+                <td>ligt al klaar</td>
+              </tr>
+              <tr>
+                <td>Telefoon of laptop</td>
+                <td>Luisteren, vertalen, regels sturen</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="hint">Prijzen gecontroleerd in december 2026. Verzendkosten naar Nederland komen erbij. Neem de V2: bij de eerste versie zat het prisma voor sommige dragers te hoog.</p>
+        </article>
+
+        <article class="panel prose">
+          <h2>Volgorde</h2>
+          <ol>
+            <li>Zet het prisma op de bril en kijk of je het vlak scherp en comfortabel ziet, nog zonder eigen firmware.</li>
+            <li>Installeer de LilyGO-bibliotheek en flash eerst het officiële voorbeeld <code>GlassHelloWorld</code>.</li>
+            <li>Kopieer <code>wifi_config.h.example</code> naar <code>wifi_config.h</code> en vul het wifi-netwerk in.</li>
+            <li>Flash <code>firmware/t-glass-hud</code>. Het IP-adres verschijnt op het prisma en op de seriële monitor.</li>
+            <li>Open deze pagina, vul dat adres in, en start het luisteren.</li>
+            <li>Stel helderheid en de stand van het prisma bij. Pas daarna langere sessies.</li>
+          </ol>
+        </article>
+
+        <article class="panel prose">
+          <h2>Wat de gids te rooskleurig maakt</h2>
+          <ul>
+            <li>Een Seeed XIAO ESP32S3 Sense kost bij Seeed zelf ongeveer $19, niet $9.</li>
+            <li>De ESP32-S3 heeft wifi 4, geen wifi 6.</li>
+            <li>OpenGlass en omiGlass zijn camera-brillen zonder scherm. Bruikbaar, maar een ander product.</li>
+            <li>Een losse transparante OLED van Waveshare is een echt onderdeel, rond $8 tot $15, en bedoeld om van een normale kijkafstand doorheen te kijken.</li>
+          </ul>
+        </article>
+
+        <article class="panel prose">
+          <h2>Veiligheid</h2>
+          <ul>
+            <li>Draag de bril niet in het verkeer. Het prisma vraagt aandacht.</li>
+            <li>Gebruik de lader op het bord. Een lithiumcel niet doorboren, niet in een dichte behuizing zonder ventilatie stoppen, en niet laden als de cel bol staat.</li>
+            <li>Deze eerste bouw heeft geen camera. Als later een camera meegaat: vraag toestemming voordat je iemand opneemt.</li>
+            <li>Het adres van de bril heeft geen wachtwoord. Gebruik het alleen op je eigen netwerk.</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <script src="./hud.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
