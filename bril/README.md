@@ -18,7 +18,7 @@ npm test
 npm start
 ```
 
-Open daarna `http://127.0.0.1:4173`.
+Open daarna `http://127.0.0.1:4173` op dezelfde computer. Vanaf een telefoon op hetzelfde netwerk: het LAN-adres van de laptop, poort 4173.
 
 - **Voorbeeldgesprek** zet Nederlandse regels op het glas, zonder microfoon.
 - **Luisteren** gebruikt spraakherkenning van de browser.
@@ -31,7 +31,7 @@ Open daarna `http://127.0.0.1:4173`.
 3. Flash `firmware/t-glass-hud`.
 4. Vul het getoonde IP-adres in op de companionpagina.
 
-`firmware/bench-hud` spreekt hetzelfde protocol en print de regels naar Serial. Handig op een losse ESP32-S3, nog zonder prisma.
+`firmware/bench-hud` spreekt hetzelfde protocol en print de regels naar Serial. Handig op een losse ESP32-S3, nog zonder prisma. Kopieer daarvoor `firmware/bench-hud/wifi_config.h.example` naar `wifi_config.h`.
 
 De bril heeft geen wachtwoord op `/hud`. Alleen gebruiken op een eigen netwerk.
 

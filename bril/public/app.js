@@ -19,10 +19,12 @@
   ];
 
   let recognition = null;
+  let listenActive = false;
   let demoTimer = 0;
   let glassesHost = "";
   let translator = null;
   let translatorKey = "";
+  let presentSeq = 0;
 
   function setMode(label) {
     modeEl.textContent = label;
@@ -31,6 +33,7 @@
   function renderCaption(text) {
     const lines = hud.visibleLines(text, hud.VIEW_CHARS, hud.VIEW_LINES);
     captionEl.textContent = lines.length ? lines.join("\n") : " ";
+    return lines;
   }
 
   function tickClock() {
@@ -49,27 +52,32 @@
     return translator;
   }
 
-  async function present(text) {
+  async function present(text, sourceLang) {
     const clean = String(text || "").trim();
     if (!clean) return;
+    const seq = ++presentSeq;
     let shown = clean;
     if (translateEl.checked) {
-      const source = langEl.value.startsWith("nl") ? "nl" : "en";
+      const language = sourceLang || langEl.value;
+      const source = language.startsWith("nl") ? "nl" : "en";
       const target = source === "nl" ? "en" : "nl";
       try {
         const active = await ensureTranslator(source, target);
+        if (seq !== presentSeq) return;
         if (active) shown = await active.translate(clean);
         else liveStatus.textContent = "Vertalen zit niet in deze browser. De brontekst blijft staan.";
       } catch (error) {
+        if (seq !== presentSeq) return;
         liveStatus.textContent = "Vertalen lukte niet. De brontekst blijft staan.";
       }
     }
-    renderCaption(shown);
-    sendToGlasses(shown);
+    if (seq !== presentSeq) return;
+    const lines = renderCaption(shown);
+    sendToGlasses(lines.join("\n"));
   }
 
   async function sendToGlasses(text) {
-    if (!glassesHost) return;
+    if (!glassesHost || !text) return;
     try {
       const response = await fetch("http://" + glassesHost + "/hud", {
         method: "POST",
@@ -84,10 +92,15 @@
   }
 
   function stopAll() {
+    presentSeq += 1;
+    listenActive = false;
     if (recognition) {
-      recognition.onend = null;
-      recognition.stop();
+      const current = recognition;
       recognition = null;
+      current.onresult = null;
+      current.onerror = null;
+      current.onend = null;
+      current.stop();
     }
     if (demoTimer) {
       clearInterval(demoTimer);
@@ -101,10 +114,10 @@
     let index = 0;
     setMode("voorbeeld");
     liveStatus.textContent = "Voorbeeldgesprek loopt. Er gaat geen microfoon aan.";
-    present(demoLines[0]);
+    present(demoLines[0], "nl-NL");
     demoTimer = setInterval(function () {
       index = (index + 1) % demoLines.length;
-      present(demoLines[index]);
+      present(demoLines[index], "nl-NL");
     }, 2800);
   }
 
@@ -115,11 +128,14 @@
       return;
     }
     stopAll();
-    recognition = new Speech();
-    recognition.lang = langEl.value;
-    recognition.continuous = true;
-    recognition.interimResults = true;
-    recognition.onresult = function (event) {
+    const session = new Speech();
+    recognition = session;
+    listenActive = true;
+    session.lang = langEl.value;
+    session.continuous = true;
+    session.interimResults = true;
+    session.onresult = function (event) {
+      if (!listenActive || recognition !== session) return;
       let finalText = "";
       let interim = "";
       for (let i = event.resultIndex; i < event.results.length; i += 1) {
@@ -130,14 +146,18 @@
       if (interim) renderCaption(interim);
       if (finalText) present(finalText);
     };
-    recognition.onerror = function (event) {
+    session.onerror = function (event) {
+      if (recognition !== session) return;
+      listenActive = false;
+      recognition = null;
       liveStatus.textContent = "Luisteren stopte: " + event.error + ".";
       setMode("wacht");
     };
-    recognition.onend = function () {
-      if (recognition) recognition.start();
+    session.onend = function () {
+      if (!listenActive || recognition !== session) return;
+      session.start();
     };
-    recognition.start();
+    session.start();
     setMode("luistert");
     liveStatus.textContent = "Aan het luisteren. Praat in de gekozen taal.";
   }
@@ -161,9 +181,14 @@
 
   document.getElementById("manual").addEventListener("submit", function (event) {
     event.preventDefault();
-    stopAll();
     const input = document.getElementById("line");
-    present(input.value);
+    const value = input.value.trim();
+    if (!value) {
+      liveStatus.textContent = "Typ eerst een regel.";
+      return;
+    }
+    stopAll();
+    present(value);
     setMode("regel");
     liveStatus.textContent = "Regel op het glas gezet.";
   });
@@ -190,7 +215,7 @@
   langEl.addEventListener("change", function () {
     translator = null;
     translatorKey = "";
-    if (recognition) startListen();
+    if (listenActive) startListen();
   });
 
   tickClock();

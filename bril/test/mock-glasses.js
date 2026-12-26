@@ -1,6 +1,7 @@
 const http = require("node:http");
 
 let caption = "";
+const MAX_BODY = 512;
 
 const server = http.createServer((req, res) => {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -21,17 +22,32 @@ const server = http.createServer((req, res) => {
 
   if (req.method === "POST" && req.url === "/hud") {
     let body = "";
+    let tooLarge = false;
     req.on("data", (chunk) => {
       body += chunk;
+      if (body.length > MAX_BODY) tooLarge = true;
     });
     req.on("end", () => {
+      if (tooLarge) {
+        res.writeHead(413, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ ok: false }));
+        return;
+      }
+      let text = "";
       try {
-        caption = JSON.parse(body).text || "";
+        const parsed = JSON.parse(body);
+        text = parsed && typeof parsed.text === "string" ? parsed.text.trim() : "";
       } catch (error) {
         res.writeHead(400, { "Content-Type": "application/json" });
         res.end(JSON.stringify({ ok: false }));
         return;
       }
+      if (!text) {
+        res.writeHead(400, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ ok: false }));
+        return;
+      }
+      caption = text;
       console.log("hud:", caption);
       res.writeHead(200, { "Content-Type": "application/json" });
       res.end(JSON.stringify({ ok: true }));

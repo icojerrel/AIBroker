@@ -2,8 +2,14 @@
   const VIEW_CHARS = 16;
   const VIEW_LINES = 4;
 
+  function positiveInt(value, fallback) {
+    const number = Number(value);
+    if (!Number.isFinite(number) || number <= 0) return fallback;
+    return Math.floor(number);
+  }
+
   function wrapCaption(text, width) {
-    const limit = width || VIEW_CHARS;
+    const limit = positiveInt(width, VIEW_CHARS);
     const words = String(text || "")
       .replace(/\s+/g, " ")
       .trim()
@@ -43,7 +49,8 @@
 
   function visibleLines(text, width, maxLines) {
     const lines = wrapCaption(text, width);
-    const count = maxLines || VIEW_LINES;
+    if (maxLines === 0) return [];
+    const count = maxLines == null ? VIEW_LINES : positiveInt(maxLines, VIEW_LINES);
     return lines.slice(-count);
   }
 

@@ -17,8 +17,7 @@ test("hard-breaks a word that is wider than the display", () => {
 test("keeps only the last visible lines", () => {
   const text = "een twee drie vier vijf zes zeven acht negen tien elf twaalf";
   const lines = visibleLines(text, 10, 3);
-  assert.equal(lines.length, 3);
-  assert.ok(lines.every((line) => line.length <= 10));
+  assert.deepEqual(lines, ["zeven acht", "negen tien", "elf twaalf"]);
 });
 
 test("formats a local clock", () => {
@@ -28,4 +27,14 @@ test("formats a local clock", () => {
 test("empty caption stays empty", () => {
   assert.deepEqual(wrapCaption("   "), []);
   assert.deepEqual(visibleLines(""), []);
+});
+
+test("rejects a non-positive wrap width instead of looping", () => {
+  const lines = wrapCaption("abcdefghij", 0);
+  assert.ok(lines.length > 0);
+  for (const line of lines) assert.ok(line.length <= VIEW_CHARS);
+});
+
+test("maxLines zero hides every line", () => {
+  assert.deepEqual(visibleLines("een twee drie", 10, 0), []);
 });

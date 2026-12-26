@@ -87,9 +87,9 @@ h2 { font-size: 20px; margin-bottom: 10px; }
 }
 
 .lens {
-  height: 196px;
+  height: 210px;
   border: 3px solid #c5cdc4;
-  border-radius: 46% 46% 42% 42%;
+  border-radius: 28px;
   background: #151c19;
   position: relative;
 }
@@ -101,10 +101,10 @@ h2 { font-size: 20px; margin-bottom: 10px; }
 
 .prism {
   position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 126px;
-  height: 126px;
+  top: 16px;
+  right: 16px;
+  width: 148px;
+  height: 148px;
   background: #000;
   color: var(--ink);
   padding: 8px;
@@ -126,9 +126,10 @@ h2 { font-size: 20px; margin-bottom: 10px; }
 .caption {
   margin: 0;
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 13px;
-  line-height: 1.25;
-  white-space: pre-wrap;
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: pre;
+  overflow: hidden;
 }
 
 .stage-note, .hint, .status {
@@ -178,8 +179,9 @@ code {
 
 @media (max-width: 640px) {
   .top { align-items: start; flex-direction: column; }
-  .lens { height: 168px; }
-  .prism { width: 96px; height: 96px; right: 10px; top: 12px; }
-  .caption { font-size: 11px; }
+  .glasses { grid-template-columns: 1fr 16px 1fr; min-height: 250px; }
+  .lens { height: 210px; }
+  .prism { width: 108px; height: 108px; right: 16px; top: 42px; padding: 6px; }
+  .caption { font-size: 8px; }
   h1 { font-size: 32px; }
 }
