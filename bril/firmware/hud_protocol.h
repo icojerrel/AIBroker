@@ -36,28 +36,42 @@ inline String hudJsonEscape(const String &input) {
   return out;
 }
 
+inline void hudTruncateUtf8(String &text, int maxBytes) {
+  if ((int)text.length() <= maxBytes) return;
+  int end = maxBytes;
+  while (end > 0 && (((unsigned char)text[end]) & 0xC0) == 0x80) end--;
+  text = text.substring(0, end);
+}
+
 inline bool hudExtractText(const String &body, String &out) {
   out = "";
   int key = body.indexOf("\"text\"");
   if (key < 0) return false;
   int colon = body.indexOf(':', key);
-  int firstQuote = body.indexOf('"', colon + 1);
-  if (colon < 0 || firstQuote < 0) return false;
+  if (colon < 0) return false;
+  int value = colon + 1;
+  while (value < (int)body.length() && (body[value] == ' ' || body[value] == '\n' || body[value] == '\r' || body[value] == '\t')) {
+    value++;
+  }
+  if (value >= (int)body.length() || body[value] != '"') return false;
+  int firstQuote = value;
 
   for (int i = firstQuote + 1; i < (int)body.length(); i++) {
     char c = body[i];
     if (c == '"') {
       out.trim();
-      if (out.length() >= HUD_MAX_CAPTION) out = out.substring(0, HUD_MAX_CAPTION - 1);
+      hudTruncateUtf8(out, HUD_MAX_CAPTION - 1);
       return out.length() > 0;
     }
     if (c != '\\') {
-      if (out.length() < HUD_MAX_CAPTION) out += c;
+      out += c;
       continue;
     }
     if (i + 1 >= (int)body.length()) return false;
     char esc = body[++i];
-    if (esc == '"' || esc == '\\' || esc == '/') out += esc;
+    if (esc == '"' || esc == '\\' || esc == '/') {
+      out += esc;
+    }
     else if (esc == 'n') out += '\n';
     else if (esc == 'r') out += '\r';
     else if (esc == 't') out += '\t';
