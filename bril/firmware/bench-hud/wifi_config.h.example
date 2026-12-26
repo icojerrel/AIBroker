@@ -1,0 +1,5 @@
+#pragma once
+
+// Copy this file to wifi_config.h and fill in the network the phone also uses.
+#define WIFI_SSID "jouw-netwerk"
+#define WIFI_PASS "jouw-wachtwoord"

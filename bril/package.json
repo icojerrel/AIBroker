@@ -1,0 +1,9 @@
+{
+  "name": "bril",
+  "private": true,
+  "description": "Companion and firmware for a first DIY smart-glasses build",
+  "scripts": {
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1 --directory public",
+    "test": "node --test test/*.test.js"
+  }
+}
