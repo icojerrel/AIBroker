@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1100" viewBox="0 0 1700 1100" role="img" aria-label="M-101 Houtverwarming en warmteverlies">
+  <rect width="100%" height="100%" fill="#f4f0e6"/>
+  <rect x="24" y="24" width="1652" height="1052" fill="none" stroke="#1d1a16" stroke-width="2"/>
+  <rect x="24" y="24" width="1652" height="36" fill="#7a2e1f"/>
+  <text x="40" y="48" fill="#fff8f2" font-family="Georgia, serif" font-size="16">SCHEMATISCH — NIET VOOR UITVOERING — GEEN REVIT-BESTAND</text>
+  
+    <text x="80" y="130" text-anchor="start" font-family="Georgia, serif" font-size="24" fill="#1d1a16">Warmteverlies en houtverwarming</text>
+    <text x="80" y="190" text-anchor="start" font-family="Georgia, serif" font-size="18" fill="#1d1a16">Temperatuurverschil: 65 °F</text><text x="80" y="224" text-anchor="start" font-family="Georgia, serif" font-size="18" fill="#1d1a16">Wanden: 3339.8 Btu/h</text><text x="80" y="258" text-anchor="start" font-family="Georgia, serif" font-size="18" fill="#1d1a16">Dak: 1275.4 Btu/h</text><text x="80" y="292" text-anchor="start" font-family="Georgia, serif" font-size="18" fill="#1d1a16">Ramen: 1969.5 Btu/h</text><text x="80" y="326" text-anchor="start" font-family="Georgia, serif" font-size="18" fill="#1d1a16">Deuren: 390 Btu/h</text><text x="80" y="360" text-anchor="start" font-family="Georgia, serif" font-size="18" fill="#1d1a16">Infiltratie: 4078.6 Btu/h</text><text x="80" y="394" text-anchor="start" font-family="Georgia, serif" font-size="18" fill="#1d1a16">Totaal: 11053.3 Btu/h</text><text x="80" y="428" text-anchor="start" font-family="Georgia, serif" font-size="18" fill="#1d1a16">Houtkachel: 45000 Btu/h</text>
+    <text x="80" y="500" text-anchor="start" font-family="Georgia, serif" font-size="15" fill="#1d1a16">Wand-R is aangenomen als R-4 voor 18 inch gestampte aarde plus de opgegeven isolatie R-17.</text><text x="80" y="528" text-anchor="start" font-family="Georgia, serif" font-size="15" fill="#1d1a16">Vloer- en randverlies zijn in deze screening weggelaten en staan als open punt.</text><text x="80" y="556" text-anchor="start" font-family="Georgia, serif" font-size="15" fill="#1d1a16">Infiltratie is aangenomen op 0.35 luchtwisselingen per uur.</text>
+  
+  <rect x="24" y="1008" width="1652" height="68" fill="#ebe4d6" stroke="#1d1a16"/>
+  <text x="40" y="1038" font-family="Georgia, serif" font-size="22" fill="#1d1a16">Casa Tierra</text>
+  <text x="40" y="1062" font-family="Georgia, serif" font-size="16" fill="#1d1a16">Houtverwarming en warmteverlies</text>
+  <text x="1652" y="1052" text-anchor="end" font-family="Georgia, serif" font-size="28" fill="#1d1a16">M-101</text>
+</svg>

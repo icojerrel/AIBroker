@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1100" viewBox="0 0 1700 1100" role="img" aria-label="A-103 Zolderplattegrond">
+  <rect width="100%" height="100%" fill="#f4f0e6"/>
+  <rect x="24" y="24" width="1652" height="1052" fill="none" stroke="#1d1a16" stroke-width="2"/>
+  <rect x="24" y="24" width="1652" height="36" fill="#7a2e1f"/>
+  <text x="40" y="48" fill="#fff8f2" font-family="Georgia, serif" font-size="16">SCHEMATISCH — NIET VOOR UITVOERING — GEEN REVIT-BESTAND</text>
+  
+    <rect x="120" y="732.5" width="980" height="40.833333333333336" fill="#c4a574" stroke="#3f3428" stroke-width="1"/><rect x="120" y="120" width="980" height="40.833333333333336" fill="#c4a574" stroke="#3f3428" stroke-width="1"/><rect x="120" y="120" width="40.833333333333336" height="653.3333333333334" fill="#c4a574" stroke="#3f3428" stroke-width="1"/><rect x="1059.1666666666667" y="120" width="40.833333333333336" height="653.3333333333334" fill="#c4a574" stroke="#3f3428" stroke-width="1"/><rect x="596.3888888888889" y="160.83333333333334" width="27.22222222222222" height="571.6666666666667" fill="#c4a574" stroke="#3f3428" stroke-width="1"/>
+    <rect x="120" y="405.83333333333337" width="40.833333333333336" height="81.66666666666667" fill="#d5e4ec" stroke="#1d4e6b" stroke-width="1"/>
+    <text x="378.61111111111114" y="446.6666666666667" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1d1a16">Zolder</text><text x="378.61111111111114" y="466.6666666666667" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#1d1a16">336 sq ft</text>
+    <text x="120" y="940" text-anchor="start" font-family="Georgia, serif" font-size="15" fill="#1d1a16">Zolder ligt boven de westelijke beuk. De oostelijke beuk blijft vide; dat is een aanname.</text>
+    <text x="120" y="100" text-anchor="start" font-family="Georgia, serif" font-size="14" fill="#1d1a16">Schaal past op het blad, buitenmaat 36'-0&quot; × 24'-0&quot;</text>
+    <line x1="1180" y1="200" x2="1180" y2="140" stroke="#1d1a16" stroke-width="2"/>
+    <text x="1180" y="128" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1d1a16">N</text>
+  
+  <rect x="24" y="1008" width="1652" height="68" fill="#ebe4d6" stroke="#1d1a16"/>
+  <text x="40" y="1038" font-family="Georgia, serif" font-size="22" fill="#1d1a16">Casa Tierra</text>
+  <text x="40" y="1062" font-family="Georgia, serif" font-size="16" fill="#1d1a16">Zolderplattegrond</text>
+  <text x="1652" y="1052" text-anchor="end" font-family="Georgia, serif" font-size="28" fill="#1d1a16">A-103</text>
+</svg>

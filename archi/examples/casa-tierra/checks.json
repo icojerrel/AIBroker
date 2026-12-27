@@ -1,0 +1,471 @@
+[
+  {
+    "id": "scope",
+    "title": "Status van deze bundel",
+    "reference": "Prototype",
+    "status": "open",
+    "detail": "Dit is een schematische screening. Het is geen Revit-model, geen berekening voor een vergunning en niet geschikt voor uitvoering."
+  },
+  {
+    "id": "assume-sds",
+    "title": "Aangenomen invoer",
+    "reference": "Bronbeeld",
+    "status": "assumed",
+    "detail": "Sds 0,28 is aangenomen. Zonder bodemonderzoek blijft de tabelhoogte een screening."
+  },
+  {
+    "id": "assume-temps",
+    "title": "Aangenomen invoer",
+    "reference": "Bronbeeld",
+    "status": "assumed",
+    "detail": "Ontwerptemperaturen binnen 70 °F en buiten 5 °F zijn aangenomen voor de warmteverliesberekening."
+  },
+  {
+    "id": "assume-net-clear",
+    "title": "Aangenomen invoer",
+    "reference": "Bronbeeld",
+    "status": "assumed",
+    "detail": "Netto dagmaat van ramen is aangenomen als 4 inch smaller en 6 inch lager dan de ruwe opening, tot een fabrikant die maat levert."
+  },
+  {
+    "id": "storeys",
+    "title": "Hoogstens twee bouwlagen in gestampte aarde",
+    "reference": "14.7.4.12 NMAC",
+    "status": "pass",
+    "detail": "Model heeft 2 bouwlagen, begane grond plus zolder."
+  },
+  {
+    "id": "seal",
+    "title": "Constructieve stukken van een woning met twee lagen",
+    "reference": "14.7.4.12 NMAC",
+    "status": "open",
+    "detail": "Bij twee lagen gestampte aarde moeten de constructieve stukken door een in New Mexico geregistreerde architect of ingenieur worden ontworpen en gewaarmerkt. Dit prototype doet dat niet."
+  },
+  {
+    "id": "thick-W-S",
+    "title": "Dikte buitenwand Zuid",
+    "reference": "14.7.4.12 NMAC",
+    "status": "pass",
+    "detail": "18 inch. Minimum voor een buitenwand van gestampte aarde is 18 inch, tenzij de trombe-uitzondering geldt. Die uitzondering is hier niet toegepast."
+  },
+  {
+    "id": "height-W-S",
+    "title": "Wandhoogte Zuid",
+    "reference": "14.7.4.8 NMAC tabel 1",
+    "status": "pass",
+    "detail": "Hoogte tot onderkant ringbalk 120 inch. Bij de aangenomen Sds 0.28 geeft de screening voor 18 inch een maximum van 144 inch."
+  },
+  {
+    "id": "brace-W-S",
+    "title": "Zijdelingse steun Zuid",
+    "reference": "14.7.4.12 NMAC",
+    "status": "pass",
+    "detail": "Grootste afstand tussen steunen is 17'-3\". Maximum is 24 voet."
+  },
+  {
+    "id": "corner-D-ENTRY",
+    "title": "Opening D-ENTRY vanaf de hoek",
+    "reference": "14.7.4.12 NMAC",
+    "status": "pass",
+    "detail": "4'-0\" tot de dichtstbijzijnde hoek. Bij wanden van 18 tot 24 inch is 3 voet vereist."
+  },
+  {
+    "id": "corner-WIN-LIV",
+    "title": "Opening WIN-LIV vanaf de hoek",
+    "reference": "14.7.4.12 NMAC",
+    "status": "pass",
+    "detail": "10'-0\" tot de dichtstbijzijnde hoek. Bij wanden van 18 tot 24 inch is 3 voet vereist."
+  },
+  {
+    "id": "corner-WIN-BED",
+    "title": "Opening WIN-BED vanaf de hoek",
+    "reference": "14.7.4.12 NMAC",
+    "status": "pass",
+    "detail": "11'-0\" tot de dichtstbijzijnde hoek. Bij wanden van 18 tot 24 inch is 3 voet vereist."
+  },
+  {
+    "id": "pier-D-ENTRY-WIN-LIV",
+    "title": "Penant tussen D-ENTRY en WIN-LIV",
+    "reference": "14.7.4.12 NMAC",
+    "status": "pass",
+    "detail": "Penant 3'-0\" breed, 4.5 sq ft. Minimum 18 inch en 3 sq ft."
+  },
+  {
+    "id": "pier-WIN-LIV-WIN-BED",
+    "title": "Penant tussen WIN-LIV en WIN-BED",
+    "reference": "14.7.4.12 NMAC",
+    "status": "pass",
+    "detail": "Penant 6'-0\" breed, 9 sq ft. Minimum 18 inch en 3 sq ft."
+  },
+  {
+    "id": "thick-W-N",
+    "title": "Dikte buitenwand Noord",
+    "reference": "14.7.4.12 NMAC",
+    "status": "pass",
+    "detail": "18 inch. Minimum voor een buitenwand van gestampte aarde is 18 inch, tenzij de trombe-uitzondering geldt. Die uitzondering is hier niet toegepast."
+  },
+  {
+    "id": "height-W-N",
+    "title": "Wandhoogte Noord",
+    "reference": "14.7.4.8 NMAC tabel 1",
+    "status": "pass",
+    "detail": "Hoogte tot onderkant ringbalk 120 inch. Bij de aangenomen Sds 0.28 geeft de screening voor 18 inch een maximum van 144 inch."
+  },
+  {
+    "id": "brace-W-N",
+    "title": "Zijdelingse steun Noord",
+    "reference": "14.7.4.12 NMAC",
+    "status": "pass",
+    "detail": "Grootste afstand tussen steunen is 17'-3\". Maximum is 24 voet."
+  },
+  {
+    "id": "corner-WIN-KIT",
+    "title": "Opening WIN-KIT vanaf de hoek",
+    "reference": "14.7.4.12 NMAC",
+    "status": "pass",
+    "detail": "6'-0\" tot de dichtstbijzijnde hoek. Bij wanden van 18 tot 24 inch is 3 voet vereist."
+  },
+  {
+    "id": "corner-WIN-BATH",
+    "title": "Opening WIN-BATH vanaf de hoek",
+    "reference": "14.7.4.12 NMAC",
+    "status": "pass",
+    "detail": "11'-0\" tot de dichtstbijzijnde hoek. Bij wanden van 18 tot 24 inch is 3 voet vereist."
+  },
+  {
+    "id": "pier-WIN-KIT-WIN-BATH",
+    "title": "Penant tussen WIN-KIT en WIN-BATH",
+    "reference": "14.7.4.12 NMAC",
+    "status": "pass",
+    "detail": "Penant 12'-0\" breed, 18 sq ft. Minimum 18 inch en 3 sq ft."
+  },
+  {
+    "id": "thick-W-W",
+    "title": "Dikte buitenwand West",
+    "reference": "14.7.4.12 NMAC",
+    "status": "pass",
+    "detail": "18 inch. Minimum voor een buitenwand van gestampte aarde is 18 inch, tenzij de trombe-uitzondering geldt. Die uitzondering is hier niet toegepast."
+  },
+  {
+    "id": "height-W-W",
+    "title": "Wandhoogte West",
+    "reference": "14.7.4.8 NMAC tabel 1",
+    "status": "pass",
+    "detail": "Hoogte tot onderkant ringbalk 120 inch. Bij de aangenomen Sds 0.28 geeft de screening voor 18 inch een maximum van 144 inch."
+  },
+  {
+    "id": "brace-W-W",
+    "title": "Zijdelingse steun West",
+    "reference": "14.7.4.12 NMAC",
+    "status": "pass",
+    "detail": "Grootste afstand tussen steunen is 22'-6\". Maximum is 24 voet."
+  },
+  {
+    "id": "corner-WIN-WEST",
+    "title": "Opening WIN-WEST vanaf de hoek",
+    "reference": "14.7.4.12 NMAC",
+    "status": "pass",
+    "detail": "5'-0\" tot de dichtstbijzijnde hoek. Bij wanden van 18 tot 24 inch is 3 voet vereist."
+  },
+  {
+    "id": "thick-W-E",
+    "title": "Dikte buitenwand Oost",
+    "reference": "14.7.4.12 NMAC",
+    "status": "pass",
+    "detail": "18 inch. Minimum voor een buitenwand van gestampte aarde is 18 inch, tenzij de trombe-uitzondering geldt. Die uitzondering is hier niet toegepast."
+  },
+  {
+    "id": "height-W-E",
+    "title": "Wandhoogte Oost",
+    "reference": "14.7.4.8 NMAC tabel 1",
+    "status": "pass",
+    "detail": "Hoogte tot onderkant ringbalk 120 inch. Bij de aangenomen Sds 0.28 geeft de screening voor 18 inch een maximum van 144 inch."
+  },
+  {
+    "id": "brace-W-E",
+    "title": "Zijdelingse steun Oost",
+    "reference": "14.7.4.12 NMAC",
+    "status": "pass",
+    "detail": "Grootste afstand tussen steunen is 22'-6\". Maximum is 24 voet."
+  },
+  {
+    "id": "corner-WIN-EAST",
+    "title": "Opening WIN-EAST vanaf de hoek",
+    "reference": "14.7.4.12 NMAC",
+    "status": "pass",
+    "detail": "6'-0\" tot de dichtstbijzijnde hoek. Bij wanden van 18 tot 24 inch is 3 voet vereist."
+  },
+  {
+    "id": "earth-in-W-M",
+    "title": "Dikte binnenwand Middenwand aarde",
+    "reference": "14.7.4.12 NMAC",
+    "status": "pass",
+    "detail": "12 inch. De gepubliceerde tekst noemt 2 inch; deze screening houdt 12 inch aan tot de tekst bij de gemeente is nagevraagd."
+  },
+  {
+    "id": "bond",
+    "title": "Doorgaande ringbalk",
+    "reference": "14.7.4.17 NMAC",
+    "status": "pass",
+    "detail": "Ringbalk 6 inch hoog over de volle wanddikte. Beton minimaal 2500 psi en twee staven #4 zijn als aanname op de detailtekening gezet."
+  },
+  {
+    "id": "footing",
+    "title": "Fundering onder aardewanden",
+    "reference": "14.7.4.13 NMAC",
+    "status": "pass",
+    "detail": "Strook 12 inch dik, 3 staven #4, 2500 psi, stamwand 8 inch boven maaiveld, breedte 18 inch, inkassing aanwezig."
+  },
+  {
+    "id": "first-lift",
+    "title": "Eerste laag gestampte aarde",
+    "reference": "14.7.4.12 NMAC",
+    "status": "open",
+    "detail": "De eerste laag moet gestabiliseerd zijn of uit beton van minimaal 2500 psi bestaan en minstens 3,5 inch boven de afgewerkte vloer uitkomen. Dat staat op het detail, maar is niet in het werk gecontroleerd."
+  },
+  {
+    "id": "sched-R-LIV",
+    "title": "Ruimtestaat Woonkamer",
+    "reference": "Consistentie",
+    "status": "pass",
+    "detail": "Geometrie 186.7 sq ft, staat 186.7 sq ft."
+  },
+  {
+    "id": "area-R-LIV",
+    "title": "Oppervlak Woonkamer",
+    "reference": "IRC 2021 R304.1",
+    "status": "pass",
+    "detail": "186.7 sq ft. Bewoonbare ruimte minimaal 70 sq ft, keuken uitgezonderd."
+  },
+  {
+    "id": "dim-R-LIV",
+    "title": "Kleinste maat Woonkamer",
+    "reference": "IRC 2021 R304.2",
+    "status": "pass",
+    "detail": "11'-8\". Minimum 7 voet."
+  },
+  {
+    "id": "ceil-R-LIV",
+    "title": "Plafondhoogte Woonkamer",
+    "reference": "IRC 2021 R305.1",
+    "status": "pass",
+    "detail": "9'-0\". Bewoonbare ruimte minimaal 7 voet."
+  },
+  {
+    "id": "sched-R-KIT",
+    "title": "Ruimtestaat Keuken",
+    "reference": "Consistentie",
+    "status": "pass",
+    "detail": "Geometrie 143.3 sq ft, staat 143.3 sq ft."
+  },
+  {
+    "id": "area-R-KIT",
+    "title": "Oppervlak Keuken",
+    "reference": "IRC 2021 R304.1",
+    "status": "pass",
+    "detail": "143.3 sq ft. Bewoonbare ruimte minimaal 70 sq ft, keuken uitgezonderd."
+  },
+  {
+    "id": "dim-R-KIT",
+    "title": "Kleinste maat Keuken",
+    "reference": "IRC 2021 R304.2",
+    "status": "pass",
+    "detail": "8'-11 1/2\". Minimum 7 voet."
+  },
+  {
+    "id": "ceil-R-KIT",
+    "title": "Plafondhoogte Keuken",
+    "reference": "IRC 2021 R305.1",
+    "status": "pass",
+    "detail": "9'-0\". Bewoonbare ruimte minimaal 7 voet."
+  },
+  {
+    "id": "sched-R-BED",
+    "title": "Ruimtestaat Slaapkamer",
+    "reference": "Consistentie",
+    "status": "pass",
+    "detail": "Geometrie 186.7 sq ft, staat 186.7 sq ft."
+  },
+  {
+    "id": "area-R-BED",
+    "title": "Oppervlak Slaapkamer",
+    "reference": "IRC 2021 R304.1",
+    "status": "pass",
+    "detail": "186.7 sq ft. Bewoonbare ruimte minimaal 70 sq ft, keuken uitgezonderd."
+  },
+  {
+    "id": "dim-R-BED",
+    "title": "Kleinste maat Slaapkamer",
+    "reference": "IRC 2021 R304.2",
+    "status": "pass",
+    "detail": "11'-8\". Minimum 7 voet."
+  },
+  {
+    "id": "ceil-R-BED",
+    "title": "Plafondhoogte Slaapkamer",
+    "reference": "IRC 2021 R305.1",
+    "status": "pass",
+    "detail": "9'-0\". Bewoonbare ruimte minimaal 7 voet."
+  },
+  {
+    "id": "egress-R-BED",
+    "title": "Noodopening Slaapkamer",
+    "reference": "IRC 2021 R310",
+    "status": "pass",
+    "detail": "Minstens één noodraam haalt de screening: netto 12.8 sq ft, 12.8 sq ft."
+  },
+  {
+    "id": "sched-R-BATH",
+    "title": "Ruimtestaat Badkamer",
+    "reference": "Consistentie",
+    "status": "pass",
+    "detail": "Geometrie 143.3 sq ft, staat 143.3 sq ft."
+  },
+  {
+    "id": "ceil-R-BATH",
+    "title": "Plafondhoogte Badkamer",
+    "reference": "IRC 2021 R305.1",
+    "status": "pass",
+    "detail": "8'-0\". Badkamer minimaal 6 voet 8 inch."
+  },
+  {
+    "id": "sched-R-LOFT",
+    "title": "Ruimtestaat Zolder",
+    "reference": "Consistentie",
+    "status": "pass",
+    "detail": "Geometrie 336 sq ft, staat 336 sq ft."
+  },
+  {
+    "id": "area-R-LOFT",
+    "title": "Oppervlak Zolder",
+    "reference": "IRC 2021 R304.1",
+    "status": "pass",
+    "detail": "336 sq ft. Bewoonbare ruimte minimaal 70 sq ft, keuken uitgezonderd."
+  },
+  {
+    "id": "dim-R-LOFT",
+    "title": "Kleinste maat Zolder",
+    "reference": "IRC 2021 R304.2",
+    "status": "pass",
+    "detail": "16'-0\". Minimum 7 voet."
+  },
+  {
+    "id": "ceil-R-LOFT",
+    "title": "Plafondhoogte Zolder",
+    "reference": "IRC 2021 R305.1",
+    "status": "open",
+    "detail": "Zolderplafond is hellend. De screening gebruikt 7'-0\" als hoogte in het midden. De 5-voet- en 50-procentregel is niet vlak voor vlak uitgerekend."
+  },
+  {
+    "id": "egress-R-LOFT",
+    "title": "Noodopening Zolder",
+    "reference": "IRC 2021 R310",
+    "status": "pass",
+    "detail": "Minstens één noodraam haalt de screening: netto 9.3 sq ft."
+  },
+  {
+    "id": "loft-slope",
+    "title": "Hellend plafond op de zolder",
+    "reference": "IRC 2021 R305.1",
+    "status": "open",
+    "detail": "De zolder heeft een hellend dak. Welk deel van het vloeroppervlak 7 voet en 5 voet haalt, moet op de doorsnede door een controleur worden nagemeten."
+  },
+  {
+    "id": "egress-door",
+    "title": "Toegangsdeur",
+    "reference": "IRC 2021 R311.2",
+    "status": "pass",
+    "detail": "Netto 32 bij 78 inch. Vereist 32 bij 78 inch."
+  },
+  {
+    "id": "elec-area",
+    "title": "Oppervlak op de elektraberekening",
+    "reference": "Consistentie",
+    "status": "pass",
+    "detail": "Elektrablad gebruikt 996 sq ft, som van de ruimten is 996 sq ft."
+  },
+  {
+    "id": "elec-load",
+    "title": "Elektrische belasting, screening",
+    "reference": "Screening, geen volledige NEC-berekening",
+    "status": "pass",
+    "detail": "21288 VA tegen een aansluiting van 200 A, 48000 VA. Algemene verlichting gerekend als 3 VA per sq ft."
+  },
+  {
+    "id": "fixtures",
+    "title": "Aantal sanitaire toestellen",
+    "reference": "Consistentie",
+    "status": "pass",
+    "detail": "Staat 4, model 4. Afvoer-eenheden zijn niet berekend en blijven open."
+  },
+  {
+    "id": "dfu",
+    "title": "Afvoerberekening",
+    "reference": "Niet uitgevoerd",
+    "status": "open",
+    "detail": "Het prototype telt toestellen en tekent een schema. Het rekent geen afvoercapaciteit."
+  },
+  {
+    "id": "heat-loss",
+    "title": "Warmteverlies, screening",
+    "reference": "Aangenomen U-waarden",
+    "status": "assumed",
+    "detail": "Totaal 11053.3 Btu/h bij 65 °F verschil. Wand-R is aangenomen als R-4 voor 18 inch gestampte aarde plus de opgegeven isolatie R-17. Vloer- en randverlies zijn in deze screening weggelaten en staan als open punt. Infiltratie is aangenomen op 0.35 luchtwisselingen per uur."
+  },
+  {
+    "id": "wood-heat",
+    "title": "Houtkachel tegen warmteverlies",
+    "reference": "Screening",
+    "status": "pass",
+    "detail": "Houtkachel 45000 Btu/h tegen screening 11053.3 Btu/h. Toestelkeuze, afstanden en verbrandingslucht blijven open."
+  },
+  {
+    "id": "iecc-window",
+    "title": "Raam U-factor, klimaatzone 5",
+    "reference": "IECC 2021 tabel R402.1.2",
+    "status": "pass",
+    "detail": "Opgegeven U 0.3. Maximum 0.32 bij de aangenomen hoogte."
+  },
+  {
+    "id": "iecc-shgc",
+    "title": "Zontoetreding ramen, klimaatzone 5",
+    "reference": "IECC 2021 tabel R402.1.2",
+    "status": "pass",
+    "detail": "Opgegeven SHGC 0.4. Maximum 0,40."
+  },
+  {
+    "id": "iecc-roof",
+    "title": "Dakisolatie, klimaatzone 5",
+    "reference": "IECC 2021 tabel R402.1.3",
+    "status": "pass",
+    "detail": "Opgegeven R-60. Minimum R-60."
+  },
+  {
+    "id": "iecc-mass",
+    "title": "Massieve wand, klimaatzone 5",
+    "reference": "IECC 2021 tabel R402.1.3",
+    "status": "pass",
+    "detail": "Opgegeven isolatie R-17 op de aardewand. De screening gebruikt R-17, de strengste waarde uit 13/17, omdat de verdeling binnen en buiten nog niet is vastgelegd. Ongeïsoleerde gestampte aarde haalt dit niet."
+  },
+  {
+    "id": "asce",
+    "title": "Wind- en sneeuwbelasting",
+    "reference": "ASCE 7",
+    "status": "open",
+    "detail": "Er is geen wind-, sneeuw- of seismische berekening. Dakopbouw en verankering zijn schematisch."
+  },
+  {
+    "id": "aci",
+    "title": "Betonberekening",
+    "reference": "ACI 318",
+    "status": "open",
+    "detail": "Fundering en ringbalk volgen de maatvoering uit 14.7.4 NMAC. Er is geen ACI 318-berekening van wapening of gronddruk."
+  },
+  {
+    "id": "soil",
+    "title": "Draagkracht van de bodem",
+    "reference": "Locatie",
+    "status": "open",
+    "detail": "Zonder sondering of bodemonderzoek blijft de strookbreedte een aanname."
+  }
+]

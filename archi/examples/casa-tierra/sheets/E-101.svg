@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1100" viewBox="0 0 1700 1100" role="img" aria-label="E-101 Elektrische belasting">
+  <rect width="100%" height="100%" fill="#f4f0e6"/>
+  <rect x="24" y="24" width="1652" height="1052" fill="none" stroke="#1d1a16" stroke-width="2"/>
+  <rect x="24" y="24" width="1652" height="36" fill="#7a2e1f"/>
+  <text x="40" y="48" fill="#fff8f2" font-family="Georgia, serif" font-size="16">SCHEMATISCH — NIET VOOR UITVOERING — GEEN REVIT-BESTAND</text>
+  
+    <text x="80" y="130" text-anchor="start" font-family="Georgia, serif" font-size="24" fill="#1d1a16">Screening van de elektrische belasting</text>
+    <text x="80" y="180" text-anchor="start" font-family="Georgia, serif" font-size="18" fill="#1d1a16">Oppervlak volgens de ruimtestaat: 996 sq ft</text>
+    <text x="80" y="214" text-anchor="start" font-family="Georgia, serif" font-size="18" fill="#1d1a16">Algemene verlichting, 3 VA/sq ft: 2988 VA</text>
+    <text x="80" y="260" text-anchor="start" font-family="Georgia, serif" font-size="16" fill="#1d1a16">Kookplaat: 8000 VA</text><text x="80" y="290" text-anchor="start" font-family="Georgia, serif" font-size="16" fill="#1d1a16">Warmwatertoestel: 4500 VA</text><text x="80" y="320" text-anchor="start" font-family="Georgia, serif" font-size="16" fill="#1d1a16">Wasdroger, aansluiting voorzien: 5000 VA</text><text x="80" y="350" text-anchor="start" font-family="Georgia, serif" font-size="16" fill="#1d1a16">Ventilatie: 800 VA</text>
+    <text x="80" y="420" text-anchor="start" font-family="Georgia, serif" font-size="20" fill="#1d1a16">Totaal 21288 VA</text>
+    <text x="80" y="456" text-anchor="start" font-family="Georgia, serif" font-size="18" fill="#1d1a16">Aansluiting 200 A × 240 V = 48000 VA</text>
+    <text x="80" y="510" text-anchor="start" font-family="Georgia, serif" font-size="15" fill="#1d1a16">Dit is geen volledige berekening volgens de NEC of de IRC-verwijzing daarnaar.</text>
+    <text x="80" y="540" text-anchor="start" font-family="Georgia, serif" font-size="15" fill="#1d1a16">Het oppervlak op dit blad moet gelijk zijn aan de som van de ruimten.</text>
+  
+  <rect x="24" y="1008" width="1652" height="68" fill="#ebe4d6" stroke="#1d1a16"/>
+  <text x="40" y="1038" font-family="Georgia, serif" font-size="22" fill="#1d1a16">Casa Tierra</text>
+  <text x="40" y="1062" font-family="Georgia, serif" font-size="16" fill="#1d1a16">Elektrische belasting</text>
+  <text x="1652" y="1052" text-anchor="end" font-family="Georgia, serif" font-size="28" fill="#1d1a16">E-101</text>
+</svg>

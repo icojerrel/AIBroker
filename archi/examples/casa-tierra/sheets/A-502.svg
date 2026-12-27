@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1100" viewBox="0 0 1700 1100" role="img" aria-label="A-502 Details 5 tot 8">
+  <rect width="100%" height="100%" fill="#f4f0e6"/>
+  <rect x="24" y="24" width="1652" height="1052" fill="none" stroke="#1d1a16" stroke-width="2"/>
+  <rect x="24" y="24" width="1652" height="36" fill="#7a2e1f"/>
+  <text x="40" y="48" fill="#fff8f2" font-family="Georgia, serif" font-size="16">SCHEMATISCH — NIET VOOR UITVOERING — GEEN REVIT-BESTAND</text>
+  
+        <rect x="80" y="140" width="720" height="340" fill="#fffaf2" stroke="#1d1a16" stroke-width="1"/>
+        <text x="104" y="180" text-anchor="start" font-family="Georgia, serif" font-size="22" fill="#1d1a16">5 Zoldervloer</text>
+        <text x="104" y="220" text-anchor="start" font-family="Georgia, serif" font-size="16" fill="#1d1a16">Balklaag opgelegd op de ringbalk. Oplegging nog te detailleren.</text>
+        <rect x="120" y="260" width="180" height="160" fill="#c4a574" stroke="#1d1a16" stroke-width="1.2"/>
+        <rect x="100" y="410" width="220" height="28" fill="#9aa0a6" stroke="#1d1a16" stroke-width="1.2"/>
+        <text x="360" y="320" text-anchor="start" font-family="Georgia, serif" font-size="14" fill="#1d1a16">Casa Tierra</text>
+        <text x="360" y="350" text-anchor="start" font-family="Georgia, serif" font-size="14" fill="#1d1a16">Schematisch detail</text>
+      
+        <rect x="860" y="140" width="720" height="340" fill="#fffaf2" stroke="#1d1a16" stroke-width="1"/>
+        <text x="884" y="180" text-anchor="start" font-family="Georgia, serif" font-size="22" fill="#1d1a16">6 Hoek</text>
+        <text x="884" y="220" text-anchor="start" font-family="Georgia, serif" font-size="16" fill="#1d1a16">Openingen niet binnen 3 voet van de buitenhoek, tenzij een steunbeer.</text>
+        <rect x="900" y="260" width="180" height="160" fill="#c4a574" stroke="#1d1a16" stroke-width="1.2"/>
+        <rect x="880" y="410" width="220" height="28" fill="#9aa0a6" stroke="#1d1a16" stroke-width="1.2"/>
+        <text x="1140" y="320" text-anchor="start" font-family="Georgia, serif" font-size="14" fill="#1d1a16">Casa Tierra</text>
+        <text x="1140" y="350" text-anchor="start" font-family="Georgia, serif" font-size="14" fill="#1d1a16">Schematisch detail</text>
+      
+        <rect x="80" y="540" width="720" height="340" fill="#fffaf2" stroke="#1d1a16" stroke-width="1"/>
+        <text x="104" y="580" text-anchor="start" font-family="Georgia, serif" font-size="22" fill="#1d1a16">7 Dakvoet</text>
+        <text x="104" y="620" text-anchor="start" font-family="Georgia, serif" font-size="16" fill="#1d1a16">Overstek 18 inch. Verankering van het dak aan de ringbalk blijft open.</text>
+        <rect x="120" y="660" width="180" height="160" fill="#c4a574" stroke="#1d1a16" stroke-width="1.2"/>
+        <rect x="100" y="810" width="220" height="28" fill="#9aa0a6" stroke="#1d1a16" stroke-width="1.2"/>
+        <text x="360" y="720" text-anchor="start" font-family="Georgia, serif" font-size="14" fill="#1d1a16">Casa Tierra</text>
+        <text x="360" y="750" text-anchor="start" font-family="Georgia, serif" font-size="14" fill="#1d1a16">Schematisch detail</text>
+      
+        <rect x="860" y="540" width="720" height="340" fill="#fffaf2" stroke="#1d1a16" stroke-width="1"/>
+        <text x="884" y="580" text-anchor="start" font-family="Georgia, serif" font-size="22" fill="#1d1a16">8 Knoop middenwand</text>
+        <text x="884" y="620" text-anchor="start" font-family="Georgia, serif" font-size="16" fill="#1d1a16">Aarde middenwand 12 inch, gekoppeld voor zijdelingse steun binnen 24 voet.</text>
+        <rect x="900" y="660" width="180" height="160" fill="#c4a574" stroke="#1d1a16" stroke-width="1.2"/>
+        <rect x="880" y="810" width="220" height="28" fill="#9aa0a6" stroke="#1d1a16" stroke-width="1.2"/>
+        <text x="1140" y="720" text-anchor="start" font-family="Georgia, serif" font-size="14" fill="#1d1a16">Casa Tierra</text>
+        <text x="1140" y="750" text-anchor="start" font-family="Georgia, serif" font-size="14" fill="#1d1a16">Schematisch detail</text>
+      
+  <rect x="24" y="1008" width="1652" height="68" fill="#ebe4d6" stroke="#1d1a16"/>
+  <text x="40" y="1038" font-family="Georgia, serif" font-size="22" fill="#1d1a16">Casa Tierra</text>
+  <text x="40" y="1062" font-family="Georgia, serif" font-size="16" fill="#1d1a16">Details 5 tot 8</text>
+  <text x="1652" y="1052" text-anchor="end" font-family="Georgia, serif" font-size="28" fill="#1d1a16">A-502</text>
+</svg>
