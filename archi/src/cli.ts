@@ -36,8 +36,17 @@ async function view(): Promise<void> {
   const root = demoDir;
   const server = createServer(async (req, res) => {
     const url = req.url === "/" ? "/index.html" : (req.url ?? "/index.html");
-    const file = path.normalize(path.join(root, decodeURIComponent(url)));
-    if (!file.startsWith(root)) {
+    let decoded: string;
+    try {
+      decoded = decodeURIComponent(url.split("?")[0] ?? "/index.html");
+    } catch {
+      res.writeHead(400);
+      res.end("Ongeldig pad");
+      return;
+    }
+    const file = path.normalize(path.join(root, decoded));
+    const relative = path.relative(root, file);
+    if (!relative || relative.startsWith("..") || path.isAbsolute(relative)) {
       res.writeHead(403);
       res.end();
       return;

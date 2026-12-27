@@ -1,7 +1,7 @@
 [
   {
     "item": "Gestabiliseerde gestampte aarde",
-    "quantity": 68.39,
+    "quantity": 65.06,
     "unit": "yd3",
     "basis": "Wandvolume min openingen onder de ringbalk"
   },
@@ -19,9 +19,9 @@
   },
   {
     "item": "Ringbalk beton",
-    "quantity": 3.33,
+    "quantity": 3.17,
     "unit": "yd3",
-    "basis": "Omtrek maal wanddikte maal 6 inch"
+    "basis": "Elke buitenwand maal eigen dikte maal ringbalkhoogte"
   },
   {
     "item": "Wapening ringbalk #4",
@@ -73,15 +73,15 @@
   },
   {
     "item": "Gordingen of sporen",
-    "quantity": 36,
+    "quantity": 38,
     "unit": "st",
-    "basis": "H.o.h. 24 inch, twee dakvlakken, screening"
+    "basis": "H.o.h. 24 inch, twee dakvlakken, inclusief de eindsporen"
   },
   {
     "item": "Zoldervloer balken",
-    "quantity": 12,
+    "quantity": 13,
     "unit": "st",
-    "basis": "H.o.h. 16 inch over de zolderbreedte"
+    "basis": "H.o.h. 16 inch over de zolderbreedte, inclusief de eindbalk"
   },
   {
     "item": "Ramen",

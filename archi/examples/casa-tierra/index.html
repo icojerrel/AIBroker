@@ -42,6 +42,8 @@
       scale = 100;
       applyScale();
       stage.data = "sheets/" + number + ".svg";
+      const selected = buttons.find((button) => button.dataset.sheet === number);
+      stage.setAttribute("aria-label", selected ? selected.textContent : number);
       buttons.forEach((button) => button.classList.toggle("active", button.dataset.sheet === number));
     }
     buttons.forEach((button) => button.addEventListener("click", () => show(button.dataset.sheet)));

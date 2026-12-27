@@ -4,7 +4,9 @@ import { buildBundle, buildDemoBundle } from "../src/bundle.js";
 import { runChecks } from "../src/checks.js";
 import { syncSchedules } from "../src/geometry.js";
 import { buildHouse } from "../src/model.js";
+import { projectDir } from "../src/store.js";
 import { DISCLAIMER } from "../src/types.js";
+import { feetInches, round2 } from "../src/units.js";
 
 test("demobundel heeft bladen, rapport en geen afkeuring", () => {
   const bundle = buildDemoBundle({
@@ -46,6 +48,32 @@ test("ongeïsoleerde aardewand zakt voor de massieve-wandscreening", () => {
   project.envelope.wallInsulationR = 0;
   const checks = runChecks(project);
   assert.equal(checks.find((check) => check.id === "iecc-mass")?.status, "fail");
+});
+
+test("project-id kan de projectmap niet verlaten", () => {
+  assert.throws(() => projectDir("../outside"));
+  assert.throws(() => projectDir(""));
+});
+
+test("keuken onder 70 sq ft en een te hoog noodraam worden juist beoordeeld", () => {
+  const project = buildHouse({ widthFt: 36, depthFt: 24, wallThicknessIn: 18 });
+  const kitchen = project.rooms.find((room) => room.id === "R-KIT")!;
+  kitchen.w = 60;
+  kitchen.h = 60;
+  const checks = runChecks(project);
+  assert.equal(checks.find((check) => check.id === "area-R-KIT")?.status, "pass");
+
+  const bedroomWindow = project.openings.find((opening) => opening.id === "WIN-BED")!;
+  bedroomWindow.sill = 60;
+  const east = project.openings.find((opening) => opening.id === "WIN-EAST")!;
+  east.egress = false;
+  const failed = runChecks(project).find((check) => check.id === "egress-R-BED");
+  assert.equal(failed?.status, "fail");
+});
+
+test("achtsten blijven leesbare breuken en afronding volgt twee decimalen", () => {
+  assert.equal(feetInches(0.125), `0'-0 1/8"`);
+  assert.equal(round2(1.005), 1.01);
 });
 
 test("staten volgen de geometrie na synchronisatie", () => {

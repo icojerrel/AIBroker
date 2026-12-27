@@ -46,6 +46,7 @@ export interface Room {
   w: number;
   h: number;
   ceilingIn: number;
+  floorIn: number;
   habitable: boolean;
   sleeping: boolean;
   use: "living" | "kitchen" | "bedroom" | "bath" | "loft" | "hall";

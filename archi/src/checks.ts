@@ -120,26 +120,28 @@ export function runChecks(project: Project): Check[] {
     id: "bond",
     title: "Doorgaande ringbalk",
     reference: "14.7.4.17 NMAC",
-    status: project.bondBeamIn >= 6 ? "pass" : "fail",
-    detail: `Ringbalk ${project.bondBeamIn} inch hoog over de volle wanddikte. Beton minimaal 2500 psi en twee staven #4 zijn als aanname op de detailtekening gezet.`,
+    status: "open",
+    detail: `Ringbalkhoogte ${project.bondBeamIn} inch is vastgelegd. Betonsterkte, wapening, breedte en doorgaande koppeling staan niet in het model en blijven open.`,
   });
 
   const foundation = project.foundation;
+  const wallThickness = Math.max(...exteriorWalls(project).map((wall) => wall.thickness));
   add({
     id: "footing",
     title: "Fundering onder aardewanden",
     reference: "14.7.4.13 NMAC",
     status:
+      foundation.footingWidthIn >= foundation.stemWidthIn &&
       foundation.footingThicknessIn >= 10 &&
       foundation.footingBars >= 3 &&
       foundation.footingBarSize >= 4 &&
       foundation.concretePsi >= 2500 &&
       foundation.stemAboveGradeIn >= 6 &&
-      foundation.stemWidthIn >= 18 &&
+      foundation.stemWidthIn >= wallThickness &&
       foundation.keyway
         ? "pass"
         : "fail",
-    detail: `Strook ${foundation.footingThicknessIn} inch dik, ${foundation.footingBars} staven #${foundation.footingBarSize}, ${foundation.concretePsi} psi, stamwand ${foundation.stemAboveGradeIn} inch boven maaiveld, breedte ${foundation.stemWidthIn} inch, inkassing ${foundation.keyway ? "aanwezig" : "afwezig"}.`,
+    detail: `Strook ${foundation.footingWidthIn} inch breed en ${foundation.footingThicknessIn} inch dik, ${foundation.footingBars} staven #${foundation.footingBarSize}, ${foundation.concretePsi} psi, stamwand ${foundation.stemWidthIn} inch breed en ${foundation.stemAboveGradeIn} inch boven maaiveld, inkassing ${foundation.keyway ? "aanwezig" : "afwezig"}.`,
   });
 
   add({
@@ -167,15 +169,15 @@ export function runChecks(project: Project): Check[] {
         id: `area-${room.id}`,
         title: `Oppervlak ${room.name}`,
         reference: "IRC 2021 R304.1",
-        status: area >= 70 ? "pass" : "fail",
+        status: room.use === "kitchen" || area >= 70 ? "pass" : "fail",
         detail: `${round1(area)} sq ft. Bewoonbare ruimte minimaal 70 sq ft, keuken uitgezonderd.`,
       });
       add({
         id: `dim-${room.id}`,
         title: `Kleinste maat ${room.name}`,
         reference: "IRC 2021 R304.2",
-        status: minDim >= 84 ? "pass" : "fail",
-        detail: `${feetInches(minDim)}. Minimum 7 voet.`,
+        status: room.use === "kitchen" || minDim >= 84 ? "pass" : "fail",
+        detail: `${feetInches(minDim)}. Minimum 7 voet, keuken uitgezonderd.`,
       });
       add({
         id: `ceil-${room.id}`,
@@ -200,14 +202,19 @@ export function runChecks(project: Project): Check[] {
     }
 
     if (room.sleeping) {
-      const egress = project.openings.filter((opening) => opening.roomId === room.id && opening.egress);
+      const egress = project.openings.filter((opening) => {
+        const wall = project.walls.find((item) => item.id === opening.wallId);
+        return opening.roomId === room.id && opening.egress && wall?.role === "exterior";
+      });
       const ok = egress.some((opening) => {
         const gradeFloor = room.level === "ground";
         const minArea = gradeFloor ? 5 : 5.7;
+        const sillAboveFloor = opening.sill - room.floorIn;
         return (
           netClearSqFt(opening) >= minArea &&
           opening.netClearHeight >= 24 &&
-          opening.netClearWidth >= 20
+          opening.netClearWidth >= 20 &&
+          sillAboveFloor <= 44
         );
       });
       add({
@@ -232,15 +239,18 @@ export function runChecks(project: Project): Check[] {
     });
   }
 
-  const entry = project.openings.find((opening) => opening.id === "D-ENTRY");
+  const entry = project.openings.find((opening) => {
+    const wall = project.walls.find((item) => item.id === opening.wallId);
+    return opening.kind === "door" && wall?.role === "exterior" && opening.netClearWidth >= 32 && opening.netClearHeight >= 78;
+  });
   add({
     id: "egress-door",
     title: "Toegangsdeur",
     reference: "IRC 2021 R311.2",
-    status: entry && entry.netClearWidth >= 32 && entry.netClearHeight >= 78 ? "pass" : "fail",
+    status: entry ? "pass" : "fail",
     detail: entry
-      ? `Netto ${entry.netClearWidth} bij ${entry.netClearHeight} inch. Vereist 32 bij 78 inch.`
-      : "Geen toegangsdeur in het model.",
+      ? `${entry.id} netto ${entry.netClearWidth} bij ${entry.netClearHeight} inch. Vereist 32 bij 78 inch.`
+      : "Geen buitendeur haalt netto 32 bij 78 inch.",
   });
 
   const area = conditionedAreaSqFt(project);
@@ -257,8 +267,11 @@ export function runChecks(project: Project): Check[] {
     id: "elec-load",
     title: "Elektrische belasting, screening",
     reference: "Screening, geen volledige NEC-berekening",
-    status: electric.totalVa <= electric.serviceVa ? "pass" : "fail",
-    detail: `${electric.totalVa} VA tegen een aansluiting van ${project.serviceAmps} A, ${electric.serviceVa} VA. Algemene verlichting gerekend als 3 VA per sq ft.`,
+    status:
+      Math.abs(project.schedules.electricalAreaSqFt - area) < 0.15 && electric.totalVa <= electric.serviceVa
+        ? "pass"
+        : "fail",
+    detail: `${electric.totalVa} VA uit het geometrische oppervlak ${round1(electric.areaSqFt)} sq ft, tegen een aansluiting van ${project.serviceAmps} A, ${electric.serviceVa} VA. Algemene verlichting gerekend als 3 VA per sq ft.`,
   });
 
   add({

@@ -8,7 +8,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import { checkSummary, runChecks } from "./checks.js";
 import { buildDemoBundle } from "./bundle.js";
-import { createFromBrief, exportProject, loadProject, saveProject } from "./store.js";
+import { createFromBrief, exportProject, loadProject, saveProject, withProjectLock } from "./store.js";
 import { DISCLAIMER } from "./types.js";
 
 const server = new McpServer({ name: "archi-agent-prototype", version: "0.1.0" });
@@ -73,11 +73,11 @@ server.tool(
   "archi_create_project",
   "Bouwt een rechthoekig schematisch huis. Ontbrekende maten worden aangenomen en gerapporteerd.",
   {
-    id: z.string(),
+    id: z.string().regex(/^[a-z0-9][a-z0-9-]{0,40}$/),
     name: z.string().optional(),
-    widthFt: z.number().optional(),
-    depthFt: z.number().optional(),
-    wallThicknessIn: z.number().optional(),
+    widthFt: z.number().positive().optional(),
+    depthFt: z.number().positive().optional(),
+    wallThicknessIn: z.number().positive().optional(),
     climateZone: z.number().optional(),
     elevationFt: z.number().optional(),
     sourceImage: z.string().optional(),
@@ -102,10 +102,13 @@ server.tool(
   },
   async ({ projectId, observation }) => {
     try {
-      const project = await loadProject(projectId);
-      project.observations.push(observation);
-      await saveProject(project);
-      return ok(`Waarneming opgeslagen. Aantal: ${project.observations.length}.`);
+      const count = await withProjectLock(projectId, async () => {
+        const project = await loadProject(projectId);
+        project.observations.push(observation);
+        await saveProject(project);
+        return project.observations.length;
+      });
+      return ok(`Waarneming opgeslagen. Aantal: ${count}.`);
     } catch (error) {
       return fail(error);
     }

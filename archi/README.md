@@ -37,12 +37,14 @@ MCP, bijvoorbeeld in een clientconfiguratie:
 
 ```json
 {
-  "archi": {
-    "type": "stdio",
-    "command": "npx",
-    "args": ["tsx", "/pad/naar/AIBroker/archi/src/mcp.ts"]
+  "mcpServers": {
+    "archi": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["tsx", "/pad/naar/AIBroker/archi/src/mcp.ts"]
+    }
   }
 }
 ```
 
-Start de server vanuit de map `archi`, zodat projecten in `archi/.projects` komen.
+Projecten worden opgeslagen in `archi/.projects`, ook als de client de server vanuit een andere map start.

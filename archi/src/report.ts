@@ -1,11 +1,12 @@
 import { checkSummary } from "./checks.js";
 import type { Check, Project, TakeoffLine } from "./types.js";
 import { DISCLAIMER } from "./types.js";
+import { plainHeading } from "./units.js";
 
 export function renderReport(project: Project, checks: Check[], takeoff: TakeoffLine[]): string {
   const summary = checkSummary(checks);
   const lines = [
-    `# ${project.name}`,
+    `# ${plainHeading(project.name)}`,
     "",
     DISCLAIMER,
     "",

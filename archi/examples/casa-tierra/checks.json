@@ -206,15 +206,15 @@
     "id": "bond",
     "title": "Doorgaande ringbalk",
     "reference": "14.7.4.17 NMAC",
-    "status": "pass",
-    "detail": "Ringbalk 6 inch hoog over de volle wanddikte. Beton minimaal 2500 psi en twee staven #4 zijn als aanname op de detailtekening gezet."
+    "status": "open",
+    "detail": "Ringbalkhoogte 6 inch is vastgelegd. Betonsterkte, wapening, breedte en doorgaande koppeling staan niet in het model en blijven open."
   },
   {
     "id": "footing",
     "title": "Fundering onder aardewanden",
     "reference": "14.7.4.13 NMAC",
     "status": "pass",
-    "detail": "Strook 12 inch dik, 3 staven #4, 2500 psi, stamwand 8 inch boven maaiveld, breedte 18 inch, inkassing aanwezig."
+    "detail": "Strook 36 inch breed en 12 inch dik, 3 staven #4, 2500 psi, stamwand 18 inch breed en 8 inch boven maaiveld, inkassing aanwezig."
   },
   {
     "id": "first-lift",
@@ -242,7 +242,7 @@
     "title": "Kleinste maat Woonkamer",
     "reference": "IRC 2021 R304.2",
     "status": "pass",
-    "detail": "11'-8\". Minimum 7 voet."
+    "detail": "11'-8\". Minimum 7 voet, keuken uitgezonderd."
   },
   {
     "id": "ceil-R-LIV",
@@ -270,7 +270,7 @@
     "title": "Kleinste maat Keuken",
     "reference": "IRC 2021 R304.2",
     "status": "pass",
-    "detail": "8'-11 1/2\". Minimum 7 voet."
+    "detail": "8'-11 1/2\". Minimum 7 voet, keuken uitgezonderd."
   },
   {
     "id": "ceil-R-KIT",
@@ -298,7 +298,7 @@
     "title": "Kleinste maat Slaapkamer",
     "reference": "IRC 2021 R304.2",
     "status": "pass",
-    "detail": "11'-8\". Minimum 7 voet."
+    "detail": "11'-8\". Minimum 7 voet, keuken uitgezonderd."
   },
   {
     "id": "ceil-R-BED",
@@ -347,7 +347,7 @@
     "title": "Kleinste maat Zolder",
     "reference": "IRC 2021 R304.2",
     "status": "pass",
-    "detail": "16'-0\". Minimum 7 voet."
+    "detail": "16'-0\". Minimum 7 voet, keuken uitgezonderd."
   },
   {
     "id": "ceil-R-LOFT",
@@ -375,7 +375,7 @@
     "title": "Toegangsdeur",
     "reference": "IRC 2021 R311.2",
     "status": "pass",
-    "detail": "Netto 32 bij 78 inch. Vereist 32 bij 78 inch."
+    "detail": "D-ENTRY netto 32 bij 78 inch. Vereist 32 bij 78 inch."
   },
   {
     "id": "elec-area",
@@ -389,7 +389,7 @@
     "title": "Elektrische belasting, screening",
     "reference": "Screening, geen volledige NEC-berekening",
     "status": "pass",
-    "detail": "21288 VA tegen een aansluiting van 200 A, 48000 VA. Algemene verlichting gerekend als 3 VA per sq ft."
+    "detail": "21288 VA uit het geometrische oppervlak 996 sq ft, tegen een aansluiting van 200 A, 48000 VA. Algemene verlichting gerekend als 3 VA per sq ft."
   },
   {
     "id": "fixtures",
@@ -410,14 +410,14 @@
     "title": "Warmteverlies, screening",
     "reference": "Aangenomen U-waarden",
     "status": "assumed",
-    "detail": "Totaal 11053.3 Btu/h bij 65 °F verschil. Wand-R is aangenomen als R-4 voor 18 inch gestampte aarde plus de opgegeven isolatie R-17. Vloer- en randverlies zijn in deze screening weggelaten en staan als open punt. Infiltratie is aangenomen op 0.35 luchtwisselingen per uur."
+    "detail": "Totaal 10114.7 Btu/h bij 65 °F verschil. Wand-R is aangenomen als R-4 voor 18 inch gestampte aarde plus de opgegeven isolatie R-17. Vloer- en randverlies zijn in deze screening weggelaten en staan als open punt. Infiltratie is aangenomen op 0.35 luchtwisselingen per uur."
   },
   {
     "id": "wood-heat",
     "title": "Houtkachel tegen warmteverlies",
     "reference": "Screening",
     "status": "pass",
-    "detail": "Houtkachel 45000 Btu/h tegen screening 11053.3 Btu/h. Toestelkeuze, afstanden en verbrandingslucht blijven open."
+    "detail": "Houtkachel 45000 Btu/h tegen screening 10114.7 Btu/h. Toestelkeuze, afstanden en verbrandingslucht blijven open."
   },
   {
     "id": "iecc-window",

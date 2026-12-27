@@ -46,9 +46,14 @@ export function buildHouse(brief: HouseBrief = {}): Project {
     brief.wallThicknessIn !== undefined,
   );
   assume(
-    "climate",
-    `Klimaatzone ${brief.climateZone ?? DEFAULTS.climateZone} en hoogte ${brief.elevationFt ?? DEFAULTS.elevationFt} ft zijn aangenomen voor de energiescreening.`,
-    brief.climateZone !== undefined && brief.elevationFt !== undefined,
+    "climate-zone",
+    `Klimaatzone ${brief.climateZone ?? DEFAULTS.climateZone} is aangenomen voor de energiescreening.`,
+    brief.climateZone !== undefined,
+  );
+  assume(
+    "elevation",
+    `Hoogte ${brief.elevationFt ?? DEFAULTS.elevationFt} ft is aangenomen voor de energiescreening.`,
+    brief.elevationFt !== undefined,
   );
   assumptions.push({
     id: "sds",
@@ -223,7 +228,7 @@ function room(
   sleeping: boolean,
   use: Room["use"],
 ): Room {
-  return { id, name, level, x, y, w, h, ceilingIn, habitable, sleeping, use };
+  return { id, name, level, x, y, w, h, ceilingIn, floorIn: level === "loft" ? 96 : 0, habitable, sleeping, use };
 }
 
 function opening(

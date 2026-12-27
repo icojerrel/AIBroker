@@ -14,7 +14,7 @@
     <text x="360" y="300" text-anchor="start" font-family="Georgia, serif" font-size="16" fill="#1d1a16">Eerste laag minstens 3,5 inch boven de vloer, open controlepunt</text>
     <text x="360" y="340" text-anchor="start" font-family="Georgia, serif" font-size="16" fill="#1d1a16">Ringbalk 6 inch, volle wanddikte</text>
     <text x="80" y="760" text-anchor="start" font-family="Georgia, serif" font-size="15" fill="#1d1a16">De isolatie is nodig om de massieve-wandwaarde voor klimaatzone 5 te screenen.</text>
-    <text x="80" y="786" text-anchor="start" font-family="Georgia, serif" font-size="15" fill="#1d1a16">Een kale aardewand van 18 inch haalt die waarde in deze aanname niet.</text>
+    <text x="80" y="786" text-anchor="start" font-family="Georgia, serif" font-size="15" fill="#1d1a16">Een kale aardewand haalt die waarde in deze aanname niet.</text>
   
   <rect x="24" y="1008" width="1652" height="68" fill="#ebe4d6" stroke="#1d1a16"/>
   <text x="40" y="1038" font-family="Georgia, serif" font-size="22" fill="#1d1a16">Casa Tierra</text>

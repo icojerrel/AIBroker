@@ -218,19 +218,23 @@ function elevation(project: Project, title: string, wallId: string, ox: number, 
 
 function sections(project: Project): string {
   return (
-    section(project, 70, project.depthIn, "Doorsnede A, over de diepte") +
-    section(project, 880, project.widthIn, "Doorsnede B, over de breedte")
+    section(project, 70, project.depthIn, "Doorsnede A, over de diepte", false) +
+    section(project, 880, project.widthIn, "Doorsnede B, langs de nok", true)
   );
 }
 
-function section(project: Project, ox: number, spanIn: number, title: string): string {
+function section(project: Project, ox: number, spanIn: number, title: string, alongRidge: boolean): string {
   const s = Math.min(1.7, 680 / spanIn);
   const base = 820;
   const depth = spanIn * s;
   const wallH = project.wallHeightIn * s;
-  const t = 18 * s;
+  const thickness = project.walls.find((wall) => wall.role === "exterior")?.thickness ?? 18;
+  const t = thickness * s;
   const rise = (project.depthIn / 2) * (project.roof.pitchRise / project.roof.pitchRun) * s;
   const loftY = base - 96 * s;
+  const roof = alongRidge
+    ? `${line(ox, base - wallH, ox, base - wallH - rise, "#1d1a16", 2)}${line(ox + depth, base - wallH, ox + depth, base - wallH - rise, "#1d1a16", 2)}${line(ox, base - wallH - rise, ox + depth, base - wallH - rise, "#1d1a16", 2)}`
+    : `<polygon points="${ox - 16},${base - wallH} ${ox + depth / 2},${base - wallH - rise} ${ox + depth + 16},${base - wallH}" fill="none" stroke="#1d1a16" stroke-width="2"/>`;
   return `
     ${text(ox, 120, title, 18)}
     ${rect(ox, base, depth, 14, "#b7b1a6")}
@@ -238,9 +242,9 @@ function section(project: Project, ox: number, spanIn: number, title: string): s
     ${rect(ox + depth - t, base - wallH, t, wallH, "#c4a574")}
     ${rect(ox - 20, base + 14, depth + 40, 16, "#9aa0a6")}
     ${line(ox, loftY, ox + depth / 2, loftY, "#1d1a16", 2)}
-    <polygon points="${ox - 16},${base - wallH} ${ox + depth / 2},${base - wallH - rise} ${ox + depth + 16},${base - wallH}" fill="none" stroke="#1d1a16" stroke-width="2"/>
-    ${text(ox, base + 56, "Zolderbalklaag schematisch op 8'-0\". Kap 6:12.", 14)}
-    ${text(ox, base + 78, "Wand 18 inch, ringbalk, strookfundering. Geen constructieberekening.", 14)}
+    ${roof}
+    ${text(ox, base + 56, `Zolderbalklaag schematisch op 8'-0\". Kap ${project.roof.pitchRise}:${project.roof.pitchRun}.`, 14)}
+    ${text(ox, base + 78, `Wand ${thickness} inch, ringbalk, strookfundering. Geen constructieberekening.`, 14)}
   `;
 }
 
@@ -251,11 +255,11 @@ function wallAssembly(project: Project): string {
     ${rect(160, 180, 36, 520, "#efe6d6")}
     ${rect(196, 180, 150, 520, "#c4a574")}
     ${text(360, 220, `Buitenisolatie R-${project.envelope.wallInsulationR}, aangenomen`, 16)}
-    ${text(360, 260, "Gestabiliseerde gestampte aarde, 18 inch", 16)}
+    ${text(360, 260, `Gestabiliseerde gestampte aarde, ${project.walls.find((wall) => wall.role === "exterior")?.thickness ?? 18} inch`, 16)}
     ${text(360, 300, "Eerste laag minstens 3,5 inch boven de vloer, open controlepunt", 16)}
     ${text(360, 340, "Ringbalk 6 inch, volle wanddikte", 16)}
     ${text(80, 760, "De isolatie is nodig om de massieve-wandwaarde voor klimaatzone 5 te screenen.", 15)}
-    ${text(80, 786, "Een kale aardewand van 18 inch haalt die waarde in deze aanname niet.", 15)}
+    ${text(80, 786, "Een kale aardewand haalt die waarde in deze aanname niet.", 15)}
   `;
 }
 
@@ -409,7 +413,7 @@ function checkSheet(checks: Check[]): string {
         : fails.slice(0, 6).map((check, index) => text(80, 296 + index * 28, check.title, 16)).join("")
     }
     ${text(80, 500, "Open punten en aannames", 18)}
-    ${open.slice(0, 13).map((check, index) => text(80, 536 + index * 28, check.title, 16)).join("")}
+    ${open.slice(0, 16).map((check, index) => text(80, 536 + index * 24, check.title, 15)).join("")}
     ${text(80, 920, "De volledige toelichting per punt staat in report.md.", 15)}
   `;
 }

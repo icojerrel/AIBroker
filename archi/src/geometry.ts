@@ -66,6 +66,8 @@ export function openingTotals(project: Project): { windowSqFt: number; doorSqFt:
   let windowSqFt = 0;
   let doorSqFt = 0;
   for (const opening of project.openings) {
+    const wall = project.walls.find((item) => item.id === opening.wallId);
+    if (!wall || opening.sill >= wall.heightIn) continue;
     const area = openingAreaSqFt(opening);
     if (opening.kind === "window") windowSqFt += area;
     else doorSqFt += area;

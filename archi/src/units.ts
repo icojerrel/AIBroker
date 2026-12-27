@@ -10,17 +10,47 @@ export function feetInches(inches: number): string {
   if (rest === 12) return `${sign}${feet + 1}'-0"`;
   const whole = Math.floor(rest);
   const frac = rest - whole;
+  const eighths = Math.round(frac * 8);
   const fracText =
-    frac === 0 ? "" : frac === 0.5 ? " 1/2" : frac === 0.25 ? " 1/4" : frac === 0.75 ? " 3/4" : ` ${frac}`;
+    eighths === 0
+      ? ""
+      : eighths === 1
+        ? " 1/8"
+        : eighths === 2
+          ? " 1/4"
+          : eighths === 3
+            ? " 3/8"
+            : eighths === 4
+              ? " 1/2"
+              : eighths === 5
+                ? " 5/8"
+                : eighths === 6
+                  ? " 3/4"
+                  : eighths === 7
+                    ? " 7/8"
+                    : "";
   return `${sign}${feet}'-${whole}${fracText}"`;
 }
 
+function roundTo(n: number, digits: number): number {
+  const factor = 10 ** digits;
+  return Math.round(Number((n * factor).toFixed(6))) / factor;
+}
+
 export function round1(n: number): number {
-  return Math.round(n * 10) / 10;
+  return roundTo(n, 1);
 }
 
 export function round2(n: number): number {
-  return Math.round(n * 100) / 100;
+  return roundTo(n, 2);
+}
+
+export function escapeHtml(value: string): string {
+  return escapeXml(value).replaceAll("'", "&#39;");
+}
+
+export function plainHeading(value: string): string {
+  return value.replace(/\s+/g, " ").replace(/[#*_`[\]]/g, "").trim() || "Naamloos project";
 }
 
 export function escapeXml(value: string): string {

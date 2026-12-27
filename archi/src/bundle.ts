@@ -6,6 +6,7 @@ import { buildHouse, type HouseBrief } from "./model.js";
 import { renderReport } from "./report.js";
 import { materialTakeoff } from "./takeoff.js";
 import type { Bundle, Project } from "./types.js";
+import { escapeHtml } from "./units.js";
 
 export function buildBundle(project: Project): Bundle {
   const checks = runChecks(project);
@@ -47,12 +48,13 @@ function viewerHtml(bundle: Bundle): string {
     )
     .join("");
   const first = bundle.sheets[0];
+  const name = escapeHtml(bundle.project.name);
   return `<!DOCTYPE html>
 <html lang="nl">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>${bundle.project.name} — schematische bundel</title>
+  <title>${name} — schematische bundel</title>
   <style>
     body { margin: 0; font-family: Georgia, serif; background: #1d1a16; color: #f4f0e6; }
     header { padding: 16px 20px; background: #7a2e1f; }
@@ -70,7 +72,7 @@ function viewerHtml(bundle: Bundle): string {
 </head>
 <body>
   <header>
-    <strong>${bundle.project.name}</strong>
+    <strong>${name}</strong>
     <p>SCHEMATISCH — NIET VOOR UITVOERING — GEEN REVIT-BESTAND</p>
   </header>
   <main>
@@ -91,6 +93,8 @@ function viewerHtml(bundle: Bundle): string {
       scale = 100;
       applyScale();
       stage.data = "sheets/" + number + ".svg";
+      const selected = buttons.find((button) => button.dataset.sheet === number);
+      stage.setAttribute("aria-label", selected ? selected.textContent : number);
       buttons.forEach((button) => button.classList.toggle("active", button.dataset.sheet === number));
     }
     buttons.forEach((button) => button.addEventListener("click", () => show(button.dataset.sheet)));

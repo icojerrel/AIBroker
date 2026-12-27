@@ -20,6 +20,9 @@ export function materialTakeoff(project: Project): TakeoffLine[] {
     earthCuFt += volume / 1728;
     earthLengthFt += wall.length / 12;
   }
+  const exterior = exteriorWalls(project);
+  const cornerThickness = exterior[0]?.thickness ?? 0;
+  earthCuFt -= (4 * cornerThickness * cornerThickness * project.wallHeightIn) / 1728;
 
   const perimeterFt = (2 * (project.widthIn + project.depthIn)) / 12;
   const footingCuYd =
@@ -34,7 +37,12 @@ export function materialTakeoff(project: Project): TakeoffLine[] {
   add("Gestabiliseerde gestampte aarde", earthCuFt / 27, "yd3", "Wandvolume min openingen onder de ringbalk");
   add("Aardewand, lengte", earthLengthFt, "ft", "Buitenwanden plus aarde binnenwand");
   add("Buitenisolatie wand", exteriorWalls(project).reduce((sum, wall) => sum + (wall.length * wall.heightIn) / 144, 0), "sq ft", "Bruto buitengeveloppervlak");
-  add("Ringbalk beton", (perimeterFt * (project.walls[0].thickness / 12) * (project.bondBeamIn / 12)) / 27, "yd3", "Omtrek maal wanddikte maal 6 inch");
+  add(
+    "Ringbalk beton",
+    ((exteriorWalls(project).reduce((sum, wall) => sum + (wall.length / 12) * (wall.thickness / 12), 0) - (4 * cornerThickness * cornerThickness) / 144) * (project.bondBeamIn / 12)) / 27,
+    "yd3",
+    "Elke buitenwand maal eigen dikte maal ringbalkhoogte",
+  );
   add("Wapening ringbalk #4", perimeterFt * 2, "ft", "Twee doorgaande staven, screening");
   add("Funderingstrook beton", footingCuYd, "yd3", "Omtrek maal aangenomen strookmaat");
   add("Wapening fundering #4", perimeterFt * project.foundation.footingBars, "ft", `${project.foundation.footingBars} doorgaande staven`);
@@ -43,8 +51,8 @@ export function materialTakeoff(project: Project): TakeoffLine[] {
   add("Dakbeschot", roofSqFt, "sq ft", "Dakvlak inclusief overstek en helling");
   add("Dakisolatie", roofSqFt, "sq ft", `R-${project.envelope.roofInsulationR}`);
   add("Dakbedekking", roofSqFt, "sq ft", "Zelfde vlak als het dakbeschot");
-  add("Gordingen of sporen", Math.ceil(project.widthIn / 24) * 2, "st", "H.o.h. 24 inch, twee dakvlakken, screening");
-  add("Zoldervloer balken", Math.ceil(project.rooms.find((room) => room.id === "R-LOFT")!.w / 16), "st", "H.o.h. 16 inch over de zolderbreedte");
+  add("Gordingen of sporen", (Math.ceil(project.widthIn / 24) + 1) * 2, "st", "H.o.h. 24 inch, twee dakvlakken, inclusief de eindsporen");
+  add("Zoldervloer balken", Math.ceil(project.rooms.find((room) => room.id === "R-LOFT")!.w / 16) + 1, "st", "H.o.h. 16 inch over de zolderbreedte, inclusief de eindbalk");
   add("Ramen", windows.length, "st", windows.map((item) => item.id).join(", "));
   add("Raamoppervlak", windows.reduce((sum, item) => sum + openingAreaSqFt(item), 0), "sq ft", "Ruwe openingen");
   add("Deuren", doors.length, "st", "Buitendeur");
