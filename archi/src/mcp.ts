@@ -97,7 +97,7 @@ server.tool(
   "archi_record_observation",
   "Legt vast wat de agent op het bronbeeld ziet. Dit wijzigt de maten niet.",
   {
-    projectId: z.string(),
+    projectId: z.string().regex(/^[a-z0-9][a-z0-9-]{0,40}$/),
     observation: z.string(),
   },
   async ({ projectId, observation }) => {

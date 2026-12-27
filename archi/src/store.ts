@@ -25,13 +25,14 @@ export async function withProjectLock<T>(id: string, work: () => Promise<T>): Pr
   const current = new Promise<void>((resolve) => {
     release = resolve;
   });
-  locks.set(id, previous.then(() => current));
+  const queued = previous.then(() => current);
+  locks.set(id, queued);
   await previous;
   try {
     return await work();
   } finally {
     release();
-    if (locks.get(id) === current) locks.delete(id);
+    if (locks.get(id) === queued) locks.delete(id);
   }
 }
 

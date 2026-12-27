@@ -50,7 +50,7 @@ export function escapeHtml(value: string): string {
 }
 
 export function plainHeading(value: string): string {
-  return value.replace(/\s+/g, " ").replace(/[#*_`[\]]/g, "").trim() || "Naamloos project";
+  return escapeHtml(value).replace(/\s+/g, " ").replace(/[#*_`[\]]/g, "").trim() || "Naamloos project";
 }
 
 export function escapeXml(value: string): string {

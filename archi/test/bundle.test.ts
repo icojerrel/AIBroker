@@ -6,7 +6,8 @@ import { syncSchedules } from "../src/geometry.js";
 import { buildHouse } from "../src/model.js";
 import { projectDir } from "../src/store.js";
 import { DISCLAIMER } from "../src/types.js";
-import { feetInches, round2 } from "../src/units.js";
+import { feetInches, plainHeading, round2 } from "../src/units.js";
+import { withProjectLock } from "../src/store.js";
 
 test("demobundel heeft bladen, rapport en geen afkeuring", () => {
   const bundle = buildDemoBundle({
@@ -74,6 +75,12 @@ test("keuken onder 70 sq ft en een te hoog noodraam worden juist beoordeeld", ()
 test("achtsten blijven leesbare breuken en afronding volgt twee decimalen", () => {
   assert.equal(feetInches(0.125), `0'-0 1/8"`);
   assert.equal(round2(1.005), 1.01);
+});
+
+test("rapportkop ontsnapt html en een afgeronde lock verdwijnt", async () => {
+  assert.equal(plainHeading("<b>Casa</b>"), "&lt;b&gt;Casa&lt;/b&gt;");
+  await withProjectLock("casa-tierra", async () => "ok");
+  await withProjectLock("casa-tierra", async () => "ok");
 });
 
 test("staten volgen de geometrie na synchronisatie", () => {

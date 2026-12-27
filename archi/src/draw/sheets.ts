@@ -232,8 +232,9 @@ function section(project: Project, ox: number, spanIn: number, title: string, al
   const t = thickness * s;
   const rise = (project.depthIn / 2) * (project.roof.pitchRise / project.roof.pitchRun) * s;
   const loftY = base - 96 * s;
+  const overhang = project.roof.overhangIn * s;
   const roof = alongRidge
-    ? `${line(ox, base - wallH, ox, base - wallH - rise, "#1d1a16", 2)}${line(ox + depth, base - wallH, ox + depth, base - wallH - rise, "#1d1a16", 2)}${line(ox, base - wallH - rise, ox + depth, base - wallH - rise, "#1d1a16", 2)}`
+    ? `${line(ox, base - wallH, ox, base - wallH - rise, "#1d1a16", 2)}${line(ox + depth, base - wallH, ox + depth, base - wallH - rise, "#1d1a16", 2)}${line(ox - overhang, base - wallH - rise, ox + depth + overhang, base - wallH - rise, "#1d1a16", 2)}`
     : `<polygon points="${ox - 16},${base - wallH} ${ox + depth / 2},${base - wallH - rise} ${ox + depth + 16},${base - wallH}" fill="none" stroke="#1d1a16" stroke-width="2"/>`;
   return `
     ${text(ox, 120, title, 18)}

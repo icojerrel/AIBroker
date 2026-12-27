@@ -35,10 +35,11 @@ async function demo(): Promise<void> {
 async function view(): Promise<void> {
   const root = demoDir;
   const server = createServer(async (req, res) => {
-    const url = req.url === "/" ? "/index.html" : (req.url ?? "/index.html");
+    const url = req.url ?? "/index.html";
     let decoded: string;
     try {
-      decoded = decodeURIComponent(url.split("?")[0] ?? "/index.html");
+      const pathname = decodeURIComponent(url.split("?")[0] || "/");
+      decoded = pathname === "/" ? "/index.html" : pathname;
     } catch {
       res.writeHead(400);
       res.end("Ongeldig pad");
