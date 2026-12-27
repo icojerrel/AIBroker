@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Casa Tierra — schematische bundel</title>
+  <style>
+    body { margin: 0; font-family: Georgia, serif; background: #1d1a16; color: #f4f0e6; }
+    header { padding: 16px 20px; background: #7a2e1f; }
+    header p { margin: 6px 0 0; }
+    main { display: grid; grid-template-columns: 280px 1fr; min-height: calc(100vh - 88px); }
+    nav { padding: 12px; overflow: auto; background: #2a261f; }
+    nav button { display: block; width: 100%; text-align: left; margin: 0 0 6px; padding: 8px; border: 0; background: #3a342c; color: inherit; cursor: pointer; }
+    nav button.active { background: #7a2e1f; }
+    #stage { padding: 16px; overflow: auto; }
+    #stage object { width: 100%; background: #f4f0e6; }
+    .zoom { display: flex; gap: 8px; margin: 0 0 12px; }
+    .zoom button { padding: 6px 10px; border: 0; background: #3a342c; color: inherit; cursor: pointer; }
+    @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Casa Tierra</strong>
+    <p>SCHEMATISCH — NIET VOOR UITVOERING — GEEN REVIT-BESTAND</p>
+  </header>
+  <main>
+    <nav><button type="button" data-sheet="A-001">A-001 Voorblad en bladenlijst</button><button type="button" data-sheet="A-101">A-101 Terrein</button><button type="button" data-sheet="A-102">A-102 Plattegrond begane grond</button><button type="button" data-sheet="A-103">A-103 Zolderplattegrond</button><button type="button" data-sheet="A-104">A-104 Dakplattegrond</button><button type="button" data-sheet="A-201">A-201 Gevels</button><button type="button" data-sheet="A-301">A-301 Doorsneden</button><button type="button" data-sheet="A-401">A-401 Wandopbouw</button><button type="button" data-sheet="A-501">A-501 Details 1 tot 4</button><button type="button" data-sheet="A-502">A-502 Details 5 tot 8</button><button type="button" data-sheet="S-101">S-101 Fundering en houtconstructie</button><button type="button" data-sheet="P-101">P-101 Water en riolering</button><button type="button" data-sheet="E-101">E-101 Elektrische belasting</button><button type="button" data-sheet="M-101">M-101 Houtverwarming en warmteverlies</button><button type="button" data-sheet="A-601">A-601 Ruimte- en kozijnstaat</button><button type="button" data-sheet="A-602">A-602 Materialenlijst</button><button type="button" data-sheet="A-603">A-603 Controlerapport</button></nav>
+    <div id="stage">
+      <div class="zoom">
+        <button type="button" id="zoom-out">Kleiner</button>
+        <button type="button" id="zoom-in">Groter</button>
+        <button type="button" id="zoom-fit">Passend</button>
+      </div>
+      <object id="sheet" data="sheets/A-001.svg" type="image/svg+xml" aria-label="Voorblad en bladenlijst"></object>
+    </div>
+  </main>
+  <script>
+    const stage = document.getElementById("sheet");
+    const buttons = [...document.querySelectorAll("nav button")];
+    function show(number) {
+      scale = 100;
+      applyScale();
+      stage.data = "sheets/" + number + ".svg";
+      const selected = buttons.find((button) => button.dataset.sheet === number);
+      stage.setAttribute("aria-label", selected ? selected.textContent : number);
+      buttons.forEach((button) => button.classList.toggle("active", button.dataset.sheet === number));
+    }
+    buttons.forEach((button) => button.addEventListener("click", () => show(button.dataset.sheet)));
+    let scale = 100;
+    function applyScale() { stage.style.width = scale + "%"; }
+    document.getElementById("zoom-in").addEventListener("click", () => { scale = Math.min(220, scale + 20); applyScale(); });
+    document.getElementById("zoom-out").addEventListener("click", () => { scale = Math.max(60, scale - 20); applyScale(); });
+    document.getElementById("zoom-fit").addEventListener("click", () => { scale = 100; applyScale(); });
+    show("A-001");
+  </script>
+</body>
+</html>

@@ -36,5 +36,10 @@ memory/
 # Whisper test artifacts
 test_noise.*
 
+# Archi prototype
+archi/node_modules/
+archi/dist/
+archi/.projects/
+
 # Obsidian vault metadata (wikilink index files)
 _index.md

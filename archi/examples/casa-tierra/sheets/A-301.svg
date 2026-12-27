@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1100" viewBox="0 0 1700 1100" role="img" aria-label="A-301 Doorsneden">
+  <rect width="100%" height="100%" fill="#f4f0e6"/>
+  <rect x="24" y="24" width="1652" height="1052" fill="none" stroke="#1d1a16" stroke-width="2"/>
+  <rect x="24" y="24" width="1652" height="36" fill="#7a2e1f"/>
+  <text x="40" y="48" fill="#fff8f2" font-family="Georgia, serif" font-size="16">SCHEMATISCH — NIET VOOR UITVOERING — GEEN REVIT-BESTAND</text>
+  
+    <text x="70" y="120" text-anchor="start" font-family="Georgia, serif" font-size="18" fill="#1d1a16">Doorsnede A, over de diepte</text>
+    <rect x="70" y="820" width="489.59999999999997" height="14" fill="#b7b1a6" stroke="#1d1a16" stroke-width="1.2"/>
+    <rect x="70" y="616" width="30.599999999999998" height="204" fill="#c4a574" stroke="#1d1a16" stroke-width="1.2"/>
+    <rect x="528.9999999999999" y="616" width="30.599999999999998" height="204" fill="#c4a574" stroke="#1d1a16" stroke-width="1.2"/>
+    <rect x="50" y="834" width="529.5999999999999" height="16" fill="#9aa0a6" stroke="#1d1a16" stroke-width="1.2"/>
+    <line x1="70" y1="656.8" x2="314.79999999999995" y2="656.8" stroke="#1d1a16" stroke-width="2"/>
+    <polygon points="54,616 314.79999999999995,493.6 575.5999999999999,616" fill="none" stroke="#1d1a16" stroke-width="2"/>
+    <text x="70" y="876" text-anchor="start" font-family="Georgia, serif" font-size="14" fill="#1d1a16">Zolderbalklaag schematisch op 8'-0&quot;. Kap 6:12.</text>
+    <text x="70" y="898" text-anchor="start" font-family="Georgia, serif" font-size="14" fill="#1d1a16">Wand 18 inch, ringbalk, strookfundering. Geen constructieberekening.</text>
+  
+    <text x="880" y="120" text-anchor="start" font-family="Georgia, serif" font-size="18" fill="#1d1a16">Doorsnede B, langs de nok</text>
+    <rect x="880" y="820" width="680" height="14" fill="#b7b1a6" stroke="#1d1a16" stroke-width="1.2"/>
+    <rect x="880" y="631.1111111111111" width="28.333333333333336" height="188.8888888888889" fill="#c4a574" stroke="#1d1a16" stroke-width="1.2"/>
+    <rect x="1531.6666666666667" y="631.1111111111111" width="28.333333333333336" height="188.8888888888889" fill="#c4a574" stroke="#1d1a16" stroke-width="1.2"/>
+    <rect x="860" y="834" width="720" height="16" fill="#9aa0a6" stroke="#1d1a16" stroke-width="1.2"/>
+    <line x1="880" y1="668.8888888888889" x2="1220" y2="668.8888888888889" stroke="#1d1a16" stroke-width="2"/>
+    <line x1="880" y1="631.1111111111111" x2="880" y2="517.7777777777777" stroke="#1d1a16" stroke-width="2"/><line x1="1560" y1="631.1111111111111" x2="1560" y2="517.7777777777777" stroke="#1d1a16" stroke-width="2"/><line x1="851.6666666666666" y1="517.7777777777777" x2="1588.3333333333333" y2="517.7777777777777" stroke="#1d1a16" stroke-width="2"/>
+    <text x="880" y="876" text-anchor="start" font-family="Georgia, serif" font-size="14" fill="#1d1a16">Zolderbalklaag schematisch op 8'-0&quot;. Kap 6:12.</text>
+    <text x="880" y="898" text-anchor="start" font-family="Georgia, serif" font-size="14" fill="#1d1a16">Wand 18 inch, ringbalk, strookfundering. Geen constructieberekening.</text>
+  
+  <rect x="24" y="1008" width="1652" height="68" fill="#ebe4d6" stroke="#1d1a16"/>
+  <text x="40" y="1038" font-family="Georgia, serif" font-size="22" fill="#1d1a16">Casa Tierra</text>
+  <text x="40" y="1062" font-family="Georgia, serif" font-size="16" fill="#1d1a16">Doorsneden</text>
+  <text x="1652" y="1052" text-anchor="end" font-family="Georgia, serif" font-size="28" fill="#1d1a16">A-301</text>
+</svg>

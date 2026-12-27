@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1100" viewBox="0 0 1700 1100" role="img" aria-label="S-101 Fundering en houtconstructie">
+  <rect width="100%" height="100%" fill="#f4f0e6"/>
+  <rect x="24" y="24" width="1652" height="1052" fill="none" stroke="#1d1a16" stroke-width="2"/>
+  <rect x="24" y="24" width="1652" height="36" fill="#7a2e1f"/>
+  <text x="40" y="48" fill="#fff8f2" font-family="Georgia, serif" font-size="16">SCHEMATISCH — NIET VOOR UITVOERING — GEEN REVIT-BESTAND</text>
+  
+    <rect x="100" y="677.5" width="860" height="35.833333333333336" fill="#c4a574" stroke="#3f3428" stroke-width="1"/><rect x="100" y="140" width="860" height="35.833333333333336" fill="#c4a574" stroke="#3f3428" stroke-width="1"/><rect x="100" y="140" width="35.833333333333336" height="573.3333333333334" fill="#c4a574" stroke="#3f3428" stroke-width="1"/><rect x="924.1666666666666" y="140" width="35.833333333333336" height="573.3333333333334" fill="#c4a574" stroke="#3f3428" stroke-width="1"/><rect x="518.0555555555555" y="175.83333333333334" width="23.88888888888889" height="501.66666666666663" fill="#c4a574" stroke="#3f3428" stroke-width="1"/>
+    <text x="100" y="900" text-anchor="start" font-family="Georgia, serif" font-size="15" fill="#1d1a16">Strook 36 inch breed, 12 inch dik.</text>
+    <text x="1040" y="180" text-anchor="start" font-family="Georgia, serif" font-size="20" fill="#1d1a16">Houtconstructie</text>
+    <text x="1040" y="220" text-anchor="start" font-family="Georgia, serif" font-size="16" fill="#1d1a16">Kap 6:12</text>
+    <text x="1040" y="250" text-anchor="start" font-family="Georgia, serif" font-size="16" fill="#1d1a16">Sporen h.o.h. 24 inch, aangenomen</text>
+    <text x="1040" y="280" text-anchor="start" font-family="Georgia, serif" font-size="16" fill="#1d1a16">Zolderbalken h.o.h. 16 inch, aangenomen</text>
+    <text x="1040" y="310" text-anchor="start" font-family="Georgia, serif" font-size="16" fill="#1d1a16">Doorsneden van hout zijn niet berekend.</text>
+    <text x="1040" y="360" text-anchor="start" font-family="Georgia, serif" font-size="16" fill="#1d1a16">ASCE 7 en ACI 318 blijven open.</text>
+  
+  <rect x="24" y="1008" width="1652" height="68" fill="#ebe4d6" stroke="#1d1a16"/>
+  <text x="40" y="1038" font-family="Georgia, serif" font-size="22" fill="#1d1a16">Casa Tierra</text>
+  <text x="40" y="1062" font-family="Georgia, serif" font-size="16" fill="#1d1a16">Fundering en houtconstructie</text>
+  <text x="1652" y="1052" text-anchor="end" font-family="Georgia, serif" font-size="28" fill="#1d1a16">S-101</text>
+</svg>

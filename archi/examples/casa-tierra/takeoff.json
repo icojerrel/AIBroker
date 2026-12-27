@@ -1,0 +1,188 @@
+[
+  {
+    "item": "Gestabiliseerde gestampte aarde",
+    "quantity": 65.06,
+    "unit": "yd3",
+    "basis": "Wandvolume min openingen onder de ringbalk"
+  },
+  {
+    "item": "Aardewand, lengte",
+    "quantity": 141,
+    "unit": "ft",
+    "basis": "Buitenwanden plus aarde binnenwand"
+  },
+  {
+    "item": "Buitenisolatie wand",
+    "quantity": 1200,
+    "unit": "sq ft",
+    "basis": "Bruto buitengeveloppervlak"
+  },
+  {
+    "item": "Ringbalk beton",
+    "quantity": 3.17,
+    "unit": "yd3",
+    "basis": "Elke buitenwand maal eigen dikte maal ringbalkhoogte"
+  },
+  {
+    "item": "Wapening ringbalk #4",
+    "quantity": 240,
+    "unit": "ft",
+    "basis": "Twee doorgaande staven, screening"
+  },
+  {
+    "item": "Funderingstrook beton",
+    "quantity": 13.33,
+    "unit": "yd3",
+    "basis": "Omtrek maal aangenomen strookmaat"
+  },
+  {
+    "item": "Wapening fundering #4",
+    "quantity": 360,
+    "unit": "ft",
+    "basis": "3 doorgaande staven"
+  },
+  {
+    "item": "Stamwand beton",
+    "quantity": 11.11,
+    "unit": "yd3",
+    "basis": "Omtrek maal stamwand, inclusief 12 inch onder maaiveld aangenomen"
+  },
+  {
+    "item": "Vloerplaat",
+    "quantity": 864,
+    "unit": "sq ft",
+    "basis": "Buitenmaat van het huis"
+  },
+  {
+    "item": "Dakbeschot",
+    "quantity": 1177.29,
+    "unit": "sq ft",
+    "basis": "Dakvlak inclusief overstek en helling"
+  },
+  {
+    "item": "Dakisolatie",
+    "quantity": 1177.29,
+    "unit": "sq ft",
+    "basis": "R-60"
+  },
+  {
+    "item": "Dakbedekking",
+    "quantity": 1177.29,
+    "unit": "sq ft",
+    "basis": "Zelfde vlak als het dakbeschot"
+  },
+  {
+    "item": "Gordingen of sporen",
+    "quantity": 38,
+    "unit": "st",
+    "basis": "H.o.h. 24 inch, twee dakvlakken, inclusief de eindsporen"
+  },
+  {
+    "item": "Zoldervloer balken",
+    "quantity": 13,
+    "unit": "st",
+    "basis": "H.o.h. 16 inch over de zolderbreedte, inclusief de eindbalk"
+  },
+  {
+    "item": "Ramen",
+    "quantity": 7,
+    "unit": "st",
+    "basis": "WIN-LIV, WIN-BED, WIN-KIT, WIN-BATH, WIN-WEST, WIN-LOFT, WIN-EAST"
+  },
+  {
+    "item": "Raamoppervlak",
+    "quantity": 101,
+    "unit": "sq ft",
+    "basis": "Ruwe openingen"
+  },
+  {
+    "item": "Deuren",
+    "quantity": 1,
+    "unit": "st",
+    "basis": "Buitendeur"
+  },
+  {
+    "item": "Binnendeur",
+    "quantity": 3,
+    "unit": "st",
+    "basis": "Slaapkamer, badkamer, keuken; aangenomen"
+  },
+  {
+    "item": "Sanitair",
+    "quantity": 4,
+    "unit": "st",
+    "basis": "kitchen-sink, wc, lavatory, shower"
+  },
+  {
+    "item": "Houtkachel",
+    "quantity": 1,
+    "unit": "st",
+    "basis": "45000 Btu/h nominaal, aangenomen"
+  },
+  {
+    "item": "Rookgasafvoer",
+    "quantity": 1,
+    "unit": "st",
+    "basis": "Lengte volgt uit de doorsnede; nog niet uitgewerkt"
+  },
+  {
+    "item": "Elektra groepenkast",
+    "quantity": 1,
+    "unit": "st",
+    "basis": "200 A"
+  },
+  {
+    "item": "Lateien boven openingen",
+    "quantity": 7,
+    "unit": "st",
+    "basis": "Eén latei per opening in de aardewand"
+  },
+  {
+    "item": "Wand Zuid",
+    "quantity": 36,
+    "unit": "ft",
+    "basis": "18 inch dik, 120 inch hoog"
+  },
+  {
+    "item": "Wand Noord",
+    "quantity": 36,
+    "unit": "ft",
+    "basis": "18 inch dik, 120 inch hoog"
+  },
+  {
+    "item": "Wand West",
+    "quantity": 24,
+    "unit": "ft",
+    "basis": "18 inch dik, 120 inch hoog"
+  },
+  {
+    "item": "Wand Oost",
+    "quantity": 24,
+    "unit": "ft",
+    "basis": "18 inch dik, 120 inch hoog"
+  },
+  {
+    "item": "Middenwand aarde",
+    "quantity": 21,
+    "unit": "ft",
+    "basis": "12 inch, zijdelingse steun"
+  },
+  {
+    "item": "Scheidingswanden hout",
+    "quantity": 32,
+    "unit": "ft",
+    "basis": "4,5 inch frame"
+  },
+  {
+    "item": "Hemelwaterafvoer",
+    "quantity": 4,
+    "unit": "st",
+    "basis": "Aangenomen, één per hoek"
+  },
+  {
+    "item": "Dorpels en waterslagen",
+    "quantity": 8,
+    "unit": "st",
+    "basis": "Eén per buitenopening"
+  }
+]

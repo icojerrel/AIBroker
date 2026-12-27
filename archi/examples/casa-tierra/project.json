@@ -1,0 +1,381 @@
+{
+  "id": "casa-tierra",
+  "name": "Casa Tierra",
+  "units": "in",
+  "sourceImage": "bronbeeld.svg",
+  "observations": [
+    "Eenvoudig huis met gestampte-aarde wanden, zichtbaar als dikke, gelaagde buitenmuren.",
+    "Eén bouwlaag met een kap, vanuit de afbeelding niet als volledige tweede laag te meten.",
+    "Zadeldak, ramen in de lange gevel, entree aan de zuidzijde."
+  ],
+  "widthIn": 432,
+  "depthIn": 288,
+  "storeys": 2,
+  "wallHeightIn": 120,
+  "bondBeamIn": 6,
+  "site": {
+    "widthIn": 960,
+    "depthIn": 1320,
+    "houseX": 264,
+    "houseY": 336,
+    "climateZone": 5,
+    "elevationFt": 7000,
+    "sds": 0.28,
+    "outdoorDesignF": 5,
+    "indoorDesignF": 70
+  },
+  "envelope": {
+    "wallInsulationR": 17,
+    "roofInsulationR": 60,
+    "windowU": 0.3,
+    "windowShgc": 0.4,
+    "doorU": 0.3
+  },
+  "foundation": {
+    "footingWidthIn": 36,
+    "footingThicknessIn": 12,
+    "footingBars": 3,
+    "footingBarSize": 4,
+    "concretePsi": 2500,
+    "stemAboveGradeIn": 8,
+    "stemWidthIn": 18,
+    "keyway": true
+  },
+  "roof": {
+    "pitchRise": 6,
+    "pitchRun": 12,
+    "overhangIn": 18,
+    "ridgeAlong": "x"
+  },
+  "heating": {
+    "appliance": "Houtkachel",
+    "ratedBtuH": 45000
+  },
+  "serviceAmps": 200,
+  "walls": [
+    {
+      "id": "W-S",
+      "name": "Zuid",
+      "axis": "h",
+      "x": 0,
+      "y": 0,
+      "length": 432,
+      "thickness": 18,
+      "role": "exterior",
+      "heightIn": 120
+    },
+    {
+      "id": "W-N",
+      "name": "Noord",
+      "axis": "h",
+      "x": 0,
+      "y": 270,
+      "length": 432,
+      "thickness": 18,
+      "role": "exterior",
+      "heightIn": 120
+    },
+    {
+      "id": "W-W",
+      "name": "West",
+      "axis": "v",
+      "x": 0,
+      "y": 0,
+      "length": 288,
+      "thickness": 18,
+      "role": "exterior",
+      "heightIn": 120
+    },
+    {
+      "id": "W-E",
+      "name": "Oost",
+      "axis": "v",
+      "x": 414,
+      "y": 0,
+      "length": 288,
+      "thickness": 18,
+      "role": "exterior",
+      "heightIn": 120
+    },
+    {
+      "id": "W-M",
+      "name": "Middenwand aarde",
+      "axis": "v",
+      "x": 210,
+      "y": 18,
+      "length": 252,
+      "thickness": 12,
+      "role": "interior-earth",
+      "heightIn": 120
+    },
+    {
+      "id": "P-W",
+      "name": "Scheiding west",
+      "axis": "h",
+      "x": 18,
+      "y": 158,
+      "length": 192,
+      "thickness": 4.5,
+      "role": "interior-frame",
+      "heightIn": 96
+    },
+    {
+      "id": "P-E",
+      "name": "Scheiding oost",
+      "axis": "h",
+      "x": 222,
+      "y": 158,
+      "length": 192,
+      "thickness": 4.5,
+      "role": "interior-frame",
+      "heightIn": 96
+    }
+  ],
+  "openings": [
+    {
+      "id": "D-ENTRY",
+      "wallId": "W-S",
+      "kind": "door",
+      "offset": 48,
+      "width": 36,
+      "height": 80,
+      "sill": 0,
+      "egress": false,
+      "netClearWidth": 32,
+      "netClearHeight": 78,
+      "roomId": "R-LIV"
+    },
+    {
+      "id": "WIN-LIV",
+      "wallId": "W-S",
+      "kind": "window",
+      "offset": 120,
+      "width": 60,
+      "height": 48,
+      "sill": 36,
+      "egress": false,
+      "netClearWidth": 56,
+      "netClearHeight": 42,
+      "roomId": "R-LIV"
+    },
+    {
+      "id": "WIN-BED",
+      "wallId": "W-S",
+      "kind": "window",
+      "offset": 252,
+      "width": 48,
+      "height": 48,
+      "sill": 30,
+      "egress": true,
+      "netClearWidth": 44,
+      "netClearHeight": 42,
+      "roomId": "R-BED"
+    },
+    {
+      "id": "WIN-KIT",
+      "wallId": "W-N",
+      "kind": "window",
+      "offset": 72,
+      "width": 48,
+      "height": 36,
+      "sill": 42,
+      "egress": false,
+      "netClearWidth": 44,
+      "netClearHeight": 30,
+      "roomId": "R-KIT"
+    },
+    {
+      "id": "WIN-BATH",
+      "wallId": "W-N",
+      "kind": "window",
+      "offset": 264,
+      "width": 36,
+      "height": 36,
+      "sill": 48,
+      "egress": false,
+      "netClearWidth": 32,
+      "netClearHeight": 30,
+      "roomId": "R-BATH"
+    },
+    {
+      "id": "WIN-WEST",
+      "wallId": "W-W",
+      "kind": "window",
+      "offset": 60,
+      "width": 48,
+      "height": 48,
+      "sill": 36,
+      "egress": false,
+      "netClearWidth": 44,
+      "netClearHeight": 42,
+      "roomId": "R-LIV"
+    },
+    {
+      "id": "WIN-LOFT",
+      "wallId": "W-W",
+      "kind": "window",
+      "offset": 126,
+      "width": 36,
+      "height": 48,
+      "sill": 132,
+      "egress": true,
+      "netClearWidth": 32,
+      "netClearHeight": 42,
+      "roomId": "R-LOFT"
+    },
+    {
+      "id": "WIN-EAST",
+      "wallId": "W-E",
+      "kind": "window",
+      "offset": 72,
+      "width": 48,
+      "height": 48,
+      "sill": 36,
+      "egress": true,
+      "netClearWidth": 44,
+      "netClearHeight": 42,
+      "roomId": "R-BED"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "R-LIV",
+      "name": "Woonkamer",
+      "level": "ground",
+      "x": 18,
+      "y": 18,
+      "w": 192,
+      "h": 140,
+      "ceilingIn": 108,
+      "floorIn": 0,
+      "habitable": true,
+      "sleeping": false,
+      "use": "living"
+    },
+    {
+      "id": "R-KIT",
+      "name": "Keuken",
+      "level": "ground",
+      "x": 18,
+      "y": 162.5,
+      "w": 192,
+      "h": 107.5,
+      "ceilingIn": 108,
+      "floorIn": 0,
+      "habitable": true,
+      "sleeping": false,
+      "use": "kitchen"
+    },
+    {
+      "id": "R-BED",
+      "name": "Slaapkamer",
+      "level": "ground",
+      "x": 222,
+      "y": 18,
+      "w": 192,
+      "h": 140,
+      "ceilingIn": 108,
+      "floorIn": 0,
+      "habitable": true,
+      "sleeping": true,
+      "use": "bedroom"
+    },
+    {
+      "id": "R-BATH",
+      "name": "Badkamer",
+      "level": "ground",
+      "x": 222,
+      "y": 162.5,
+      "w": 192,
+      "h": 107.5,
+      "ceilingIn": 96,
+      "floorIn": 0,
+      "habitable": false,
+      "sleeping": false,
+      "use": "bath"
+    },
+    {
+      "id": "R-LOFT",
+      "name": "Zolder",
+      "level": "loft",
+      "x": 18,
+      "y": 18,
+      "w": 192,
+      "h": 252,
+      "ceilingIn": 84,
+      "floorIn": 96,
+      "habitable": true,
+      "sleeping": true,
+      "use": "loft"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "F-SINK",
+      "kind": "kitchen-sink",
+      "roomId": "R-KIT"
+    },
+    {
+      "id": "F-WC",
+      "kind": "wc",
+      "roomId": "R-BATH"
+    },
+    {
+      "id": "F-LAV",
+      "kind": "lavatory",
+      "roomId": "R-BATH"
+    },
+    {
+      "id": "F-SH",
+      "kind": "shower",
+      "roomId": "R-BATH"
+    }
+  ],
+  "loads": [
+    {
+      "id": "L-RANGE",
+      "name": "Kookplaat",
+      "va": 8000
+    },
+    {
+      "id": "L-WH",
+      "name": "Warmwatertoestel",
+      "va": 4500
+    },
+    {
+      "id": "L-DRY",
+      "name": "Wasdroger, aansluiting voorzien",
+      "va": 5000
+    },
+    {
+      "id": "L-HP",
+      "name": "Ventilatie",
+      "va": 800
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "sds",
+      "text": "Sds 0,28 is aangenomen. Zonder bodemonderzoek blijft de tabelhoogte een screening."
+    },
+    {
+      "id": "temps",
+      "text": "Ontwerptemperaturen binnen 70 °F en buiten 5 °F zijn aangenomen voor de warmteverliesberekening."
+    },
+    {
+      "id": "net-clear",
+      "text": "Netto dagmaat van ramen is aangenomen als 4 inch smaller en 6 inch lager dan de ruwe opening, tot een fabrikant die maat levert."
+    }
+  ],
+  "schedules": {
+    "roomAreasSqFt": {
+      "R-LIV": 186.7,
+      "R-KIT": 143.3,
+      "R-BED": 186.7,
+      "R-BATH": 143.3,
+      "R-LOFT": 336
+    },
+    "electricalAreaSqFt": 996,
+    "fixtureCount": 4
+  }
+}
